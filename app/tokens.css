@@ -1,0 +1,88 @@
+/* dharm® design tokens — from the design canvas. Dark is the default. */
+
+:root,
+[data-theme="dark"] {
+  --bg: #14131A;
+  --fg: #F1EEF6;
+  --mute: #9C98A8;
+  --line: #26242E;
+  --card: #1B1A22;
+  --glass: rgba(20, 19, 26, 0.78);
+
+  --peach: #E9C3AE;
+  --lilac: #C9BEF2;
+  --mint: #B7E3C8;
+  --sky: #CFE6FF;
+  --butter: #F2E3A4;
+  --pink: #EDB9CC;
+
+  --art: url("/art/pastel-night.png");
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #FBF8F3;
+  --fg: #1F1D1A;
+  --mute: #746F67; /* design: #7A756D, only 4.3:1 on --bg */
+  --line: #ECE6DC;
+  --card: #FFFFFF;
+  --glass: rgba(251, 248, 243, 0.8);
+
+  --peach: #FFD8C2;
+  --lilac: #DCD3FF;
+  --mint: #CDEFD9;
+  --sky: #CFE6FF;
+  --butter: #FFF1B8;
+  --pink: #FFD3E2;
+
+  --art: url("/art/pastel-day.png");
+  color-scheme: light;
+}
+
+:root {
+  /* text that sits on a pastel chip or card, in both themes */
+  --ink-on-pastel: #1F1D1A;
+  --ink-on-pastel-soft: #4D4943;
+  --flower-stem: #6FBF8E;
+
+  /* fonts: set these to the next/font variables in layout.tsx */
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* type scale (desktop → phone handled in media queries) */
+  --text-label: 11px;     /* mono labels like [02] about */
+  --text-body: 15px;
+  --text-lead: 17px;
+  --text-h3: 28px;
+  --text-h2: 60px;
+  --text-h1: 150px;       /* page titles */
+  --tracking-tight: -0.045em;
+  --tracking-display: -0.06em;
+
+  /* spacing */
+  --page-x: 32px;
+  --section-gap: 140px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-curtain: cubic-bezier(0.7, 0, 0.2, 1);
+  --theme-duration: 1100ms;
+}
+
+@media (max-width: 900px) {
+  :root { --text-h1: 96px; --text-h2: 48px; --section-gap: 96px; }
+}
+
+@media (max-width: 600px) {
+  :root { --page-x: 18px; --text-h1: 68px; --text-h2: 38px; --text-h3: 24px; --section-gap: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --theme-duration: 0ms; }
+}

@@ -1,0 +1,115 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+  padding: 14px var(--page-x);
+}
+
+.logo {
+  display: flex;
+  align-items: flex-start;
+}
+
+.name {
+  position: relative;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.mark {
+  position: relative;
+  border: 0;
+  background: transparent;
+  padding: 0 2px;
+  min-height: 20px;
+  font-size: 10px;
+  line-height: 1;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+/* Bigger touch targets without changing the layout */
+.name::after,
+.mark::after {
+  content: "";
+  position: absolute;
+  inset: -9px 0;
+}
+
+.mark::after {
+  inset: -12px -32px -12px 0;
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+/* 44px tall to tap; the negative margin keeps the header at its 65px height */
+.link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+  white-space: nowrap;
+}
+
+.link[aria-current] {
+  color: var(--fg);
+}
+
+.side {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--mute);
+}
+
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr auto;
+    gap: 0 20px;
+    padding: 12px 18px 0;
+  }
+
+  .nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 18px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    /* room for the focus ring inside the scroll container */
+    margin-inline: -5px;
+    padding-inline: 5px;
+  }
+
+  .link {
+    margin-block: 0;
+  }
+
+  .link:focus-visible {
+    outline-offset: -2px;
+  }
+}
+
+@media (max-width: 600px) {
+  .place {
+    display: none;
+  }
+}

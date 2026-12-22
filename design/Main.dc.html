@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dharm® — home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(dither),::view-transition-new(dither){animation:none}::view-transition-old(dither){display:none}
+.pd,.pn{image-rendering:pixelated;background-size:cover}
+.pd{background-image:url(/_blob/1449bf8b64e38aff472e93138b3606ef)}.pn{background-image:url(/_blob/6068a4c1f1be66afb629e385c616770f)}
+.c0{background-position:10% 40%}.c1{background-position:45% 30%}.c2{background-position:80% 60%}.c3{background-position:25% 90%}.c4{background-position:65% 100%}.c5{background-position:95% 20%}
+.pill{display:inline-block;width:1.5em;height:.78em;border-radius:.2em;vertical-align:-.04em;transition:width .5s cubic-bezier(.2,.7,.2,1)}.pill:hover{width:2.6em}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}.u:hover{background-size:100% 1px}
+.row{transition:padding .35s cubic-bezier(.2,.7,.2,1),color .3s}.row:hover{padding-left:14px}
+.chip{transition:transform .25s cubic-bezier(.3,1.6,.5,1)}.chip:hover{transform:translateY(-3px) rotate(-1.5deg)}
+.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@supports (animation-timeline: view()){.rv{animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ln>span{display:block;animation:up 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{0%{transform:scaleY(0)}70%{transform:scaleY(1.12)}100%{transform:scaleY(1)}}.flw{transform-origin:50% 100%;animation:grow .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes sway{50%{transform:rotate(3deg)}}.flw svg{transform-origin:50% 100%;animation:sway 3s .7s ease-in-out infinite}
+@keyframes marq{to{transform:translateX(-50%)}}.mq{animation:marq 32s linear infinite}.mq:hover{animation-play-state:paused}
+.rbw:hover{background:linear-gradient(90deg,#F7B2C8,#B9AEF2,#9CC7F0,#9DD9B8,#FFC7AE);-webkit-background-clip:text;background-clip:text;color:transparent;cursor:default}
+@keyframes kw{50%{rotate:-12deg}}.kiss{animation:kw .9s ease-in-out infinite}
+@keyframes tin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}.toast{animation:tin .4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes bob{50%{transform:translateY(-3px)}}.bob{animation:bob 2.4s ease-in-out infinite}
+@media (max-width:1100px){.r-cols{column-count:3!important}.r-g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r-xxl{font-size:120px!important}.r-wrow{grid-template-columns:48px minmax(0,1fr) 220px 28px!important}.r-wrow>:nth-child(3){display:none}}
+@media (max-width:900px){.r-hdr{grid-template-columns:1fr auto!important;padding:12px 18px!important;row-gap:10px!important}.r-hdr>nav{grid-column:1/-1;grid-row:2;overflow-x:auto;gap:18px!important;padding-bottom:2px}.r-stack,.r-two{grid-template-columns:minmax(0,1fr)!important}.r-g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r-top{padding-top:96px!important}.r-xxl{font-size:96px!important}.r-xl{font-size:72px!important}.r-l{font-size:48px!important}}
+@media (max-width:600px){.r-top,.r-pad{padding-left:18px!important;padding-right:18px!important;flex-wrap:wrap}.r-top{padding-top:72px!important}.r-mar{margin-left:18px!important;margin-right:18px!important}.r-bleed{margin-left:-18px!important;margin-right:-18px!important;padding-left:18px!important;padding-right:18px!important}.r-card{padding:24px!important}.r-g3,.r-g4{grid-template-columns:minmax(0,1fr)!important}.r-cols{column-count:2!important;column-gap:10px!important}.r-hdr>div>span:first-child{display:none}
+.r-xxl{font-size:68px!important}.r-xl{font-size:48px!important}.r-l{font-size:38px!important}.r-m{font-size:28px!important}.r-s{font-size:24px!important}.r-h1{height:240px!important}.r-h2{height:300px!important}.r-chat{width:calc(100vw - 36px)!important}.r-full{width:100%!important}
+.r-prow{grid-template-columns:32px minmax(0,1fr) 20px!important}.r-prow>:nth-child(3){grid-column:2;grid-row:2}.r-prow>:nth-child(4){grid-column:3;grid-row:1}
+.r-wrow{grid-template-columns:32px minmax(0,1fr) 24px!important}.r-wrow>:nth-child(3){display:block;grid-column:2;grid-row:2}.r-wrow>:nth-child(4){grid-column:2;grid-row:3}.r-wrow>:nth-child(5){grid-column:3;grid-row:1}.r-wexp{grid-template-columns:minmax(0,1fr)!important}.r-wexp>span:first-child{display:none}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 5500px; background: {{ t.bg }}; color: {{ t.fg }}; font-family: 'Inter Tight', sans-serif; font-size: 15px; line-height: 1.5">
+<canvas id="dither-cv" aria-hidden="true" style="position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 300; pointer-events: none; image-rendering: pixelated; view-transition-name: dither"></canvas>
+
+<sc-if value="{{ showLoader }}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 100; background: {{ t.bg }}; display: flex; align-items: center; justify-content: center; opacity: {{ loaderOp }}; transition: opacity .8s ease; pointer-events: none">
+<div class="{{ artCls }} {{ frameCls }}" style="width: 220px; height: 280px; border-radius: 10px; transform: scale({{ frameScale }}); transition: transform 1s cubic-bezier(.7,0,.2,1)"></div>
+<div style="position: absolute; left: 32px; top: 28px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">dharm® — mixing colors</div>
+<div style="position: absolute; left: 32px; bottom: 28px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">engineering × art — stony brook, ny</div>
+<div aria-hidden="true" class="r-xl" style="position: absolute; right: 32px; bottom: 16px; display: flex; font-size: 120px; font-weight: 500; line-height: 1; letter-spacing: -0.05em; height: 1em; overflow: hidden">
+<sc-for list="{{ digits }}" as="d" hint-placeholder-count="3"><span style="display: flex; flex-direction: column; transform: translateY(-{{ d.v }}em); transition: transform .35s cubic-bezier(.2,.7,.2,1)"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span></span></sc-for>
+</div>
+</div>
+</sc-if>
+
+<header style="position: sticky; top: 0; z-index: 40; background: {{ t.glass }}; backdrop-filter: blur(12px); border-bottom: 1px solid {{ t.line }}">
+<div class="r-hdr r-pad" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 14px 32px">
+<span style="display: flex; align-items: flex-start"><a href="Main.dc.html" style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em">dharm</a><button onClick="{{ eggClick }}" aria-label="Registered mark" style="border: 0; background: transparent; padding: 0 2px; min-height: 20px; font-size: 10px; line-height: 1; cursor: pointer; transform: rotate({{ eggRot }}deg); transition: transform .3s cubic-bezier(.3,1.6,.5,1)">®</button></span>
+<nav style="display: flex; gap: 24px; font-size: 14px; color: {{ t.mute }}">
+<a href="Main.dc.html" style="color: {{ t.fg }}">Home</a><a class="u" href="#about">About</a><a class="u" href="Work.dc.html">Work</a><a class="u" href="Gallery.dc.html">Gallery</a><a class="u" href="Blog.dc.html">Blog</a><a class="u" href="#contact">Contact</a>
+</nav>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 14px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">
+<span>{{ clock }}</span>
+<button onClick="{{ toggleTheme }}" aria-label="Switch light or dark mode" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.card }}; font-size: 11px">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: {{ t.butter }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="{{ t.glyph }}" fill="#1F1D1A"/></svg></span>{{ t.label }}</button>
+</div>
+</div>
+</header>
+
+<main>
+<section class="r-pad" style="padding: 64px 32px 0; display: flex; flex-direction: column; gap: 40px">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}"><span>[01] index</span><span>engineering × art</span><span>©2026</span></div>
+<h1 class="r-l" style="margin: 0; font-size: 60px; font-weight: 500; line-height: 1.08; letter-spacing: -0.045em; max-width: 1240px">
+<span class="ln"><span style="animation-delay: {{ d1 }}s">Dharm builds full-stack</span></span>
+<span class="ln"><span style="animation-delay: {{ d2 }}s">&amp; applied-AI software <span class="pill {{ artCls }} c1" aria-hidden="true"></span> that holds up,</span></span>
+<span class="ln"><span style="animation-delay: {{ d3 }}s">then makes <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">colors speak louder</span> <span class="pill {{ artCls }} c3" aria-hidden="true"></span></span></span>
+<span class="ln"><span style="animation-delay: {{ d4 }}s; color: {{ t.mute }}">than words.</span></span>
+</h1>
+</section>
+
+<div aria-label="Focus areas" style="margin-top: 40px; border-top: 1px solid {{ t.line }}; border-bottom: 1px solid {{ t.line }}; overflow: hidden; padding: 12px 0">
+<div class="mq" style="display: flex; gap: 10px; width: max-content">
+<sc-for list="{{ buzz }}" as="b" hint-placeholder-count="16"><span style="padding: 6px 14px; border-radius: 999px; background: {{ b.bg }}; color: #1F1D1A; font-size: 13.5px; white-space: nowrap">{{ b.label }}</span></sc-for>
+</div>
+</div>
+
+<section aria-label="Garden" class="r-mar r-h1" style="position: relative; margin: 32px 32px 0; border-radius: 18px; overflow: hidden; height: 360px; border: 1px solid {{ t.line }}">
+<div class="{{ artCls }}" aria-hidden="true" style="position: absolute; inset: 0; background-position: 50% 100%"></div>
+<sc-for list="{{ heroFlowers }}" as="f" hint-placeholder-count="0">
+<span class="flw" aria-hidden="true" style="position: absolute; left: {{ f.x }}%; top: {{ f.y }}%; width: {{ f.w }}px; height: {{ f.h }}px; margin: -{{ f.h }}px 0 0 -{{ f.hw }}px; pointer-events: none"><svg width="{{ f.w }}" height="{{ f.h }}" viewBox="0 0 9 16" shape-rendering="crispEdges"><path d="M4 8h1v8H4zM2 11h2v1H2zM5 13h2v1H5z" fill="#6FBF8E"/><path d="{{ f.petal }}" fill="{{ f.c }}"/><path d="{{ f.core }}" fill="{{ f.c2 }}"/></svg></span>
+</sc-for>
+<button onClick="{{ plantHero }}" aria-label="Grow a pixel flower" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: crosshair"></button>
+<span style="position: absolute; left: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: {{ t.glass }}; backdrop-filter: blur(6px); font-family: 'Geist Mono', monospace; font-size: 11px; pointer-events: none">{{ heroLabel }}</span>
+<span style="position: absolute; right: 16px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: {{ t.glass }}; backdrop-filter: blur(6px); font-family: 'Geist Mono', monospace; font-size: 11px; pointer-events: none">dithered by hand, in code</span>
+</section>
+
+<section id="about" class="rv r-top r-stack" style="padding: 140px 32px 0; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 56px; align-items: start">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">[02] about</span>
+<div data-picture-slot style="aspect-ratio: 4 / 5; border-radius: 14px; background: {{ t.peach }}; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #7A6A5E">Portrait</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<p class="r-s" style="margin: 0; font-size: 34px; line-height: 1.2; letter-spacing: -0.025em">I'm a full-stack and applied-AI engineer doing an M.S. in Computer Science at Stony Brook. I like software whose behaviour under pressure you can <span style="font-family: 'Instrument Serif', serif; font-style: italic">explain and test</span>.</p>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: {{ t.mute }}; max-width: 680px">Queues that never oversell, idempotent APIs, LLM evaluation pipelines, models that run locally in milliseconds. On the other side of the desk I paint, draw and shoot photos and video: 30M+ views since 2021, and the reason I care so much about how things look.</p>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; margin-top: 8px">
+<sc-for list="{{ jobs }}" as="j" hint-placeholder-count="6">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; padding: 14px 0; border-top: 1px solid {{ t.line }}"><span style="font-weight: 500">{{ j.org }}</span><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">{{ j.when }}</span><span style="font-size: 13.5px; color: {{ t.mute }}">{{ j.role }}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section id="education" class="rv r-top" style="padding: 140px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid {{ t.line }}"><h2 style="margin: 0; font-size: 14px; font-weight: 500">Education</h2><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">[03] where I learned it</span></div>
+<div class="r-two" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px">
+<sc-for list="{{ schools }}" as="e" hint-placeholder-count="2">
+<article class="chip" style="display: flex; flex-direction: column; border-radius: 20px; border: 1px solid {{ t.line }}; background: {{ t.card }}; overflow: hidden">
+<div style="display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; background: {{ e.bg }}; color: #1F1D1A">
+<span style="display: flex; justify-content: space-between; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 11px; color: #5C5850"><span>{{ e.place }}</span><span>{{ e.when }}</span></span>
+<span style="font-size: 26px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.1">{{ e.school }}</span>
+<span style="font-size: 14.5px; color: #3D3A35">{{ e.degree }}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 20px 24px 24px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">coursework</span>
+<span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{ e.courses }}" as="c" hint-placeholder-count="6"><span style="padding: 5px 11px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.bg }}; font-size: 13px">{{ c.n }}</span></sc-for></span>
+<span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; color: {{ t.mute }}; margin-top: 4px">{{ e.note }}</span>
+</div>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="skills" class="rv r-top" style="padding: 120px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid {{ t.line }}"><h2 style="margin: 0; font-size: 14px; font-weight: 500">Toolbox</h2><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">[04] what I reach for</span></div>
+<div style="display: flex; flex-direction: column">
+<sc-for list="{{ skills }}" as="g" hint-placeholder-count="7">
+<div class="r-stack" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; padding: 16px 0; border-bottom: 1px solid {{ t.line }}">
+<span style="display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500"><span style="width: 30px; height: 30px; border-radius: 8px; background: {{ g.bg }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="{{ g.icon }}" fill="#1F1D1A"/></svg></span>{{ g.name }}</span>
+<span style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{ g.items }}" as="s" hint-placeholder-count="6"><span class="chip" style="display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 8px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.card }}; font-size: 13.5px"><span style="width: 8px; height: 8px; border-radius: 2px; background: {{ g.bg }}"></span>{{ s.n }}</span></sc-for>
+</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="work" class="rv r-top" style="padding: 140px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid {{ t.line }}"><h2 style="margin: 0; font-size: 14px; font-weight: 500">Selected work <span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">(04)</span></h2><a class="u" href="Work.dc.html" style="font-size: 14px; color: {{ t.mute }}">All work →</a></div>
+<div onMouseMove="{{ onMove }}" onMouseLeave="{{ onLeave }}" style="position: relative">
+<sc-for list="{{ projects }}" as="p" hint-placeholder-count="4">
+<a href="Work.dc.html" class="row r-prow" onMouseEnter="{{ p.enter }}" style="display: grid; grid-template-columns: 60px minmax(0, 1fr) 320px 24px; align-items: baseline; gap: 16px; padding: 26px 0; border-bottom: 1px solid {{ t.line }}; color: {{ p.color }}">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">{{ p.n }}</span>
+<span class="r-m" style="font-size: 44px; font-weight: 500; letter-spacing: -0.035em; line-height: 1">{{ p.name }}</span>
+<span style="font-size: 14px; color: {{ t.mute }}">{{ p.kind }}</span>
+<span aria-hidden="true">↗</span>
+</a>
+</sc-for>
+<div class="{{ artCls }} {{ prevCls }}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 260px; height: 170px; border-radius: 12px; pointer-events: none; transform: translate({{ px }}px, {{ py }}px) rotate({{ prot }}deg) scale({{ pscale }}); opacity: {{ pop }}; transition: opacity .25s, transform .45s cubic-bezier(.2,.7,.2,1)"></div>
+</div>
+</section>
+
+<section class="rv r-top r-stack" style="padding: 140px 32px 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">[05] the gallery</span>
+<h2 class="r-l" style="margin: 0; font-size: 60px; font-weight: 500; line-height: 1; letter-spacing: -0.045em">Artworks, photographs <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">&amp; design.</span></h2>
+<p style="margin: 0; font-size: 16px; color: {{ t.mute }}; max-width: 420px">“making colors speak louder than words”. Paintings, sketches, street photography and design, all in one gallery.</p>
+<a href="Gallery.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; background: {{ t.fg }}; color: {{ t.bg }}; font-size: 14px; font-weight: 500">Open the gallery →</a>
+</div>
+<a href="Gallery.dc.html" aria-label="Open the gallery" class="r-h2" style="position: relative; height: 380px; display: block">
+<img src="/_blob/ffab30ee0aec85b8a56a09e14f0baf88" alt="The making of a fairy, digital painting" style="position: absolute; left: 6%; top: 30px; width: 44%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; background: {{ t.lilac }}; transform: rotate(-6deg); box-shadow: 0 18px 40px rgba(31,29,26,.14)">
+<img src="/_blob/be05bade8bbf9c59dc946acb0d51af39" alt="Train feet, black and white street photograph" style="position: absolute; left: 30%; top: 0; width: 44%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; background: {{ t.mint }}; transform: rotate(3deg); box-shadow: 0 18px 40px rgba(31,29,26,.14)">
+<img src="/_blob/2729ff29cac589d6c089397f537eaae2" alt="Letter O from the alphabet series" style="position: absolute; left: 54%; top: 40px; width: 40%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; background: {{ t.pink }}; transform: rotate(8deg); box-shadow: 0 18px 40px rgba(31,29,26,.14)">
+<span aria-hidden="true" style="position: absolute; left: 36%; top: -10px; width: 90px; height: 22px; background: {{ t.butter }}; opacity: .85; transform: rotate(-4deg)"></span>
+</a>
+</section>
+
+<section class="rv r-top" style="padding: 140px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid {{ t.line }}"><h2 style="margin: 0; font-size: 14px; font-weight: 500">Notes &amp; writing</h2><a class="u" href="Blog.dc.html" style="font-size: 14px; color: {{ t.mute }}">All posts →</a></div>
+<div class="r-g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px">
+<sc-for list="{{ posts }}" as="b" hint-placeholder-count="3">
+<a href="{{ b.href }}" class="chip" style="display: flex; flex-direction: column; gap: 12px; padding: 22px; border-radius: 16px; background: {{ b.bg }}; color: #1F1D1A; min-height: 190px">
+<span style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 11px; color: #5C5850"><span>{{ b.date }}</span><span>{{ b.read }}</span></span>
+<span style="font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.15">{{ b.title }}</span>
+<span style="font-size: 14px; color: #4D4943; margin-top: auto">{{ b.dek }}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section id="contact" onMouseMove="{{ kissMove }}" onMouseLeave="{{ kissLeave }}" class="rv r-mar r-card r-stack" style="position: relative; margin: 160px 32px 0; padding: 56px; border-radius: 28px; background: {{ t.card }}; border: 1px solid {{ t.line }}; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px">
+<span class="kiss" aria-hidden="true" style="position: absolute; left: 0; top: 0; font-size: 34px; pointer-events: none; z-index: 5; opacity: {{ kissOp }}; transform: translate({{ kx }}px, {{ ky }}px) scale({{ kissScale }}); transition: transform .35s cubic-bezier(.3,1.5,.5,1), opacity .3s">😘</span>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">[06] contact</span>
+<h2 class="r-l" style="margin: 0; font-size: 84px; font-weight: 500; line-height: 0.95; letter-spacing: -0.055em">Let's make <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">something</span> good.</h2>
+<p style="margin: 0; font-size: 16px; color: {{ t.mute }}; max-width: 420px">Open to summer 2027 software engineering internships, collaborations, and the occasional commission.</p>
+<div style="display: flex; flex-direction: column; margin-top: 8px">
+<sc-for list="{{ socials }}" as="s" hint-placeholder-count="5">
+<a href="{{ s.href }}" class="row" style="display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid {{ t.line }}"><span style="width: 10px; height: 10px; border-radius: 3px; background: {{ s.bg }}"></span><span style="font-size: 15px">{{ s.name }}</span><span style="font-family: 'Geist Mono', monospace; font-size: 11.5px; color: {{ t.mute }}">{{ s.handle }} ↗</span></a>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: {{ t.mute }}">Your name<input placeholder="Ada Lovelace" style="min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid {{ t.line }}; background: {{ t.bg }}; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: {{ t.mute }}">Email<input placeholder="you@company.com" style="min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid {{ t.line }}; background: {{ t.bg }}; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; color: {{ t.mute }}">Message<textarea rows="5" placeholder="Tell me about the role, the project or the idea." style="padding: 12px 14px; border-radius: 12px; border: 1px solid {{ t.line }}; background: {{ t.bg }}; font-size: 15px; resize: vertical"></textarea></label>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px">
+<button onClick="{{ sendMsg }}" style="min-height: 46px; padding: 0 22px; border-radius: 999px; border: 0; background: {{ t.fg }}; color: {{ t.bg }}; font-weight: 500">{{ sendLabel }}</button>
+<button onClick="{{ copyEmail }}" style="min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid {{ t.line }}; background: transparent">{{ copyLabel }}</button>
+</div>
+</div>
+</section>
+</main>
+
+<footer style="margin-top: 120px; position: relative">
+<div style="position: relative; height: 300px; overflow: hidden">
+<div class="{{ artCls }}" aria-hidden="true" style="position: absolute; inset: 0; background-position: 50% 100%"></div>
+<sc-for list="{{ footFlowers }}" as="f" hint-placeholder-count="0">
+<span class="flw" aria-hidden="true" style="position: absolute; left: {{ f.x }}%; top: {{ f.y }}%; width: {{ f.w }}px; height: {{ f.h }}px; margin: -{{ f.h }}px 0 0 -{{ f.hw }}px; pointer-events: none"><svg width="{{ f.w }}" height="{{ f.h }}" viewBox="0 0 9 16" shape-rendering="crispEdges"><path d="M4 8h1v8H4zM2 11h2v1H2zM5 13h2v1H5z" fill="#6FBF8E"/><path d="{{ f.petal }}" fill="{{ f.c }}"/><path d="{{ f.core }}" fill="{{ f.c2 }}"/></svg></span>
+</sc-for>
+<button onClick="{{ plantFoot }}" aria-label="Plant a pixel flower" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: crosshair"></button>
+<span style="position: absolute; left: 32px; top: 20px; padding: 6px 12px; border-radius: 999px; background: {{ t.glass }}; backdrop-filter: blur(6px); font-family: 'Geist Mono', monospace; font-size: 11px; pointer-events: none">{{ footLabel }}</span>
+</div>
+<div class="r-pad" style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 32px; border-top: 1px solid {{ t.line }}; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">
+<span>© 2026 dharm bharodiya</span><span class="rbw">made with code &amp; colors</span><button onClick="{{ replay }}" style="border: 0; background: transparent; padding: 0; font-size: 11px; color: {{ t.mute }}">replay intro ↺</button>
+</div>
+</footer>
+
+<sc-if value="{{ toastOn }}" hint-placeholder-val="{{ false }}"><div class="toast" role="status" style="position: fixed; left: 24px; bottom: 24px; z-index: 70; padding: 12px 18px; border-radius: 999px; background: {{ t.butter }}; color: #1F1D1A; font-size: 14px; box-shadow: 0 10px 30px rgba(0,0,0,.2)">✿ easter egg found: a little spring, just for you</div></sc-if>
+<div style="position: sticky; bottom: 22px; z-index: 60; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; margin: -70px 24px 0 auto; width: max-content">
+<sc-if value="{{ chatOpen }}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Sprout, Dharm's agent" class="r-chat" style="width: 360px; border-radius: 20px; background: {{ t.card }}; border: 1px solid {{ t.line }}; box-shadow: 0 24px 60px rgba(31,29,26,.18); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: {{ t.mint }}; color: #1F1D1A">
+<span class="bob" style="width: 32px; height: 32px; border-radius: 10px; background: #FBF8F3; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 4h1v4H3z" fill="#6FBF8E"/><path d="M1 2h2v1H1zM2 3h2v1H2zM4 1h2v1H4zM4 2h1v2H4zM5 2h2v1H5z" fill="#4FA772"/></svg></span>
+<span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 600; font-size: 14px">Sprout</span><span style="font-size: 11.5px; opacity: .75">Dharm's tiny agent · knows this whole site</span></span>
+<button onClick="{{ toggleChat }}" aria-label="Close Sprout" style="margin-left: auto; width: 32px; height: 32px; border-radius: 50%; border: 0; background: rgba(31,29,26,.08)">×</button>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; max-height: 260px; overflow: auto">
+<sc-for list="{{ msgs }}" as="m" hint-placeholder-count="1"><div style="display: flex; justify-content: {{ m.side }}"><p style="margin: 0; max-width: 82%; padding: 9px 12px; border-radius: 14px; background: {{ m.bg }}; color: {{ m.fg }}; font-size: 13.5px; line-height: 1.45">{{ m.text }}</p></div></sc-for>
+<sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">sprouting an answer…</p></sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px">
+<sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button onClick="{{ c.ask }}" style="min-height: 30px; padding: 0 10px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.bg }}; font-size: 12px">{{ c.label }}</button></sc-for>
+</div>
+<div style="display: flex; gap: 8px; padding: 10px; border-top: 1px solid {{ t.line }}">
+<label for="sprout-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Sprout</label>
+<input id="sprout-q" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onKey }}" placeholder="Ask about Dharm…" style="flex: 1; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid {{ t.line }}; background: {{ t.bg }}; font-size: 13.5px">
+<button onClick="{{ send }}" aria-label="Send" style="width: 40px; height: 40px; border-radius: 10px; border: 0; background: {{ t.fg }}; color: {{ t.bg }}">↑</button>
+</div>
+</div>
+</sc-if>
+<button onClick="{{ toggleChat }}" style="display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 18px 0 8px; border-radius: 999px; border: 0; background: {{ t.fg }}; color: {{ t.bg }}; font-size: 14px; box-shadow: 0 10px 30px rgba(31,29,26,.2)">
+<span class="bob" style="width: 34px; height: 34px; border-radius: 50%; background: {{ t.mint }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="M3 4h1v4H3z" fill="#4FA772"/><path d="M1 2h2v1H1zM2 3h2v1H2zM4 1h2v1H4zM4 2h1v2H4zM5 2h2v1H5z" fill="#2F7F50"/></svg></span>{{ chatBtn }}</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":5500}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { dark: true, egg: 0, toast: false, kiss: false, kx: 0, ky: 0, pct: 0, phase: 'load', hov: -1, px: 0, py: 0, hero: [], foot: [], chat: false, typing: false, q: '', msgs: [{ who: 'bot', text: "Hi! I'm Sprout. I've read Dharm's résumé, projects, gallery, blog and everything on this site. Ask me anything about him." }], sent: false, copied: false, now: Date.now() };
+  }
+  componentDidMount() { try { console.log("%c✿ hey, curious one.", "font: 600 16px sans-serif; color: #B9AEF2"); console.log("Since you're reading the console: I build things like this. Say hi → dharmbharodiya@gmail.com"); } catch (e) {} this.start(); this.tk = setInterval(() => this.setState({ now: Date.now() }), 1000); }
+  componentWillUnmount() { clearInterval(this.iv); clearInterval(this.tk); clearTimeout(this.t1); clearTimeout(this.t2); clearTimeout(this.rt); }
+  start() {
+    clearInterval(this.iv); clearTimeout(this.t1); clearTimeout(this.t2);
+    this.setState({ pct: 0, phase: 'load' });
+    this.iv = setInterval(() => {
+      const n = Math.min(100, this.state.pct + 1 + Math.floor(Math.random() * 4));
+      this.setState({ pct: n });
+      if (n >= 100) { clearInterval(this.iv); this.t1 = setTimeout(() => this.setState({ phase: 'reveal' }), 250); this.t2 = setTimeout(() => this.setState({ phase: 'done' }), 1250); }
+    }, 45);
+  }
+  flower(e, key) {
+    const r = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX ? ((e.clientX - r.left) / r.width) * 100 : 10 + Math.random() * 80;
+    const y = e.clientY ? ((e.clientY - r.top) / r.height) * 100 : 60 + Math.random() * 30;
+    const kinds = [
+      ['M3 0h3v2H3zM0 3h2v3H0zM7 3h2v3H7zM3 7h3v1H3zM1 1h2v2H1zM6 1h2v2H6zM1 6h2v1H1zM6 6h2v1H6z', 'M3 2h3v5H3zM2 3h5v3H2z'],
+      ['M2 2h5v5H2zM2 0h1v2H2zM4 1h1v1H4zM6 0h1v2H6z', 'M3 3h3v3H3z'],
+      ['M3 1h3v1H3zM2 2h5v4H2zM3 6h3v1H3z', 'M4 3h1v2H4z']
+    ];
+    const cols = [['#F7B2C8', '#E77FA3'], ['#B9AEF2', '#8E7FE0'], ['#FFC7AE', '#F59A75'], ['#9CC7F0', '#6FA5DE'], ['#FFF1B8', '#F2C94C']];
+    const list = this.state[key];
+    const k = kinds[list.length % 3], c = cols[Math.floor(Math.random() * cols.length)];
+    const s = 3 + Math.floor(Math.random() * 3);
+    this.setState({ [key]: [...list, { x: x.toFixed(2), y: y.toFixed(2), w: 9 * s, h: 16 * s, hw: Math.round(4.5 * s), petal: k[0], core: k[1], c: c[0], c2: c[1] }].slice(-40) });
+  }
+  answer(q) {
+    const s = q.toLowerCase();
+    const kb = [
+      [['intern', 'hire', 'available', 'open', 'job'], 'Yes! Dharm is looking for software engineering internships for summer 2027. The contact section at the bottom reaches him directly.'],
+      [['nextin', 'concurren', 'queue'], 'Nextin is his launch platform with waiting rooms: 1,000 invitation offers in under 8 seconds in controlled load tests, with zero overselling, and 250 automated tests.'],
+      [['archive', 'second brain'], 'Archive is his AI-powered second brain: notes, links and media in one searchable library, with Gemini chat grounded in what you saved.'],
+      [['ai', 'ml', 'llm', 'nlp', 'model'], 'Applied AI: an NLP moderation engine (73.97% toxicity F1, 3.46 ms p95 locally in Node.js) and a 20 Questions study evaluating LLMs over 256 games.'],
+      [['stack', 'tech', 'react', 'backend', 'skill'], 'TypeScript, React and Next.js; Node and Express; PostgreSQL and MongoDB; Python for ML. The Toolbox section has the full list.'],
+      [['art', 'photo', 'paint', 'draw', 'video', 'creative'], 'He paints, draws, and shoots photos and video. 30M+ views since 2021. The Gallery page has his paintings, sketches, photographs and design work.'],
+      [['blog', 'write', 'post', 'notes'], 'He writes notes on building and making. The latest is "This blog is just markdown"; the rest live on the Blog page.'],
+      [['gallery', 'sketch', 'artwork', 'mixed'], 'The Gallery page holds his artworks, photographs and mixed media. His art motto: "making colors speak louder than words".'],
+      [['contact', 'email', 'reach', 'instagram', 'linkedin', 'github'], 'Email dharmbharodiya@gmail.com, or find him on GitHub (DharmBharodiya), LinkedIn and Instagram (@456dharm, and @dharm_bharodiya for art).'],
+      [['sprout', 'you', 'how do you know', 'trained'], "I'm grown from Dharm's notes: his résumé, every page and post on this site, and anything new he adds to my knowledge folder."],
+      [['study', 'school', 'education', 'degree', 'gpa', 'course', 'class'], 'M.S. Computer Science at Stony Brook (2026–2028): System Security, Data Science, Database Systems and Machine Learning. Before that, a B.Tech in IT from A. D. Patel Institute of Technology (CVM University, Anand) with a 9.68 CGPA.'],
+      [['joke', 'funny'], 'Why did the developer go broke? He used up all his cache. (Dharm says sorry.)'],
+      [['easter', 'secret', 'hidden', 'egg'], 'Psst: try clicking the ® next to his name a few times. And say hi in the contact section.']
+    ];
+    for (const [k, a] of kb) if (k.some((w) => s.includes(w))) return a;
+    return "Hmm, that one hasn't sprouted yet. Ask Dharm directly in the contact section!";
+  }
+  ask(text) {
+    const q = (text || '').trim(); if (!q) return;
+    this.setState({ msgs: [...this.state.msgs, { who: 'me', text: q }].slice(-8), q: '', typing: true });
+    clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ typing: false, msgs: [...this.state.msgs, { who: 'bot', text: this.answer(q) }].slice(-8) }), 650);
+  }
+  renderVals() {
+    const s = this.state;
+    const t = s.dark
+      ? { bg: '#14131A', fg: '#F1EEF6', mute: '#9C98A8', line: '#26242E', card: '#1B1A22', glass: 'rgba(20,19,26,.78)', peach: '#E9C3AE', lilac: '#C9BEF2', mint: '#B7E3C8', pink: '#EDB9CC', butter: '#F2E3A4', label: 'dark', glyph: 'M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h3v1H2zM5 5h2v1H5z' }
+      : { bg: '#FBF8F3', fg: '#1F1D1A', mute: '#7A756D', line: '#ECE6DC', card: '#FFFFFF', glass: 'rgba(251,248,243,.8)', peach: '#FFD8C2', lilac: '#DCD3FF', mint: '#CDEFD9', pink: '#FFD3E2', butter: '#FFF1B8', label: 'light', glyph: 'M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM2 2h3v3H2zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z' };
+    const P = ['#FFD8C2', '#DCD3FF', '#CDEFD9', '#CFE6FF', '#FFF1B8', '#FFD3E2'];
+    const pad = String(s.pct).padStart(3, '0');
+    const ny = new Date(new Date(s.now).toLocaleString('en-US', { timeZone: 'America/New_York' }));
+    const base = s.phase === 'done' ? 0 : 1.2;
+    const words = ['applied AI', 'LLM evaluation', 'high-concurrency systems', 'full-stack product', 'NLP', 'idempotent APIs', 'design engineering', 'TypeScript', 'painting', 'photography', 'short-form video', 'Gemini API', 'ACID transactions', 'creative coding', 'load testing', 'digital illustration'];
+    const projects = [
+      { n: '01', name: 'Nextin', kind: 'High-concurrency launch & waiting-room platform', cls: 'c2' },
+      { n: '02', name: 'Archive', kind: 'AI-powered second brain', cls: 'c0' },
+      { n: '03', name: 'Text moderation', kind: 'Context-aware NLP engine, 73.97% F1', cls: 'c4' },
+      { n: '04', name: '20 Questions', kind: 'How good are LLMs at 20 Questions?', cls: 'c5' }
+    ];
+    const I = { lang: 'M0 3h1v1H0zM1 2h1v1H1zM1 4h1v1H1zM7 3h1v1H7zM6 2h1v1H6zM6 4h1v1H6zM4 1h1v2H4zM3 3h1v2H3zM3 5h1v1H3z', front: 'M0 1h8v6H0zM1 3h6v3H1z', back: 'M1 0h6v3H1zM1 4h6v3H1zM2 1h1v1H2zM2 5h1v1H2z', data: 'M1 0h6v2H1zM1 2h1v4H1zM6 2h1v4H6zM1 6h6v2H1zM2 3h4v1H2z', ai: 'M3 0h2v2H3zM0 3h2v2H0zM6 3h2v2H6zM3 6h2v2H3zM3 3h2v2H3z', tools: 'M0 0h3v1H0zM0 1h1v2H0zM2 2h2v2H2zM4 4h2v2H4zM6 6h2v2H6z', art: 'M5 0h3v1H5zM4 1h3v1H4zM3 2h3v1H3zM2 3h2v2H2zM0 5h2v3H0zM2 6h1v2H2z' };
+    const skills = [
+      ['Languages', I.lang, 0, ['TypeScript', 'JavaScript', 'Python', 'Java', 'SQL', 'HTML/CSS']],
+      ['Frontend', I.front, 1, ['React', 'Next.js', 'Angular', 'Vite', 'TanStack Query', 'Tailwind', 'Framer Motion', 'GSAP']],
+      ['Backend', I.back, 2, ['Node.js', 'Express', 'REST APIs', 'WebSockets', 'JWT', 'Zod']],
+      ['Data', I.data, 3, ['PostgreSQL', 'MongoDB', 'Supabase', 'Drizzle', 'Prisma', 'Redis']],
+      ['AI & ML', I.ai, 4, ['Gemini API', 'OpenAI API', 'scikit-learn', 'NLP', 'pandas', 'NumPy', 'LLM evaluation']],
+      ['Testing & tools', I.tools, 5, ['Git', 'Playwright', 'Vitest', 'k6', 'Postman', 'Vercel']],
+      ['Creative', I.art, 0, ['Photoshop', 'Illustrator', 'Premiere Pro', 'Lightroom', 'Procreate', 'Figma']]
+    ].map(([name, icon, ci, items]) => ({ name, icon, bg: P[ci], items: items.map((n) => ({ n })) }));
+    const toggleTheme = (e) => {
+      const go = () => new Promise((res) => this.setState({ dark: !this.state.dark }, res));
+      const doc = typeof document !== 'undefined' ? document : null;
+      if (!doc || !doc.startViewTransition || !e || !e.currentTarget) { go(); return; }
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const W = innerWidth, H = innerHeight, band = 150;
+      const end = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + band;
+      const oldBg = t.bg, newBg = this.state.dark ? '#FBF8F3' : '#14131A';
+      const vt = doc.startViewTransition(go);
+      vt.ready.then(() => {
+        const anim = doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        const cv = doc.getElementById('dither-cv');
+        if (!cv || !cv.getContext) return;
+        const C = 8, cols = Math.ceil(W / C), rows = Math.ceil(H / C);
+        cv.width = cols; cv.height = rows;
+        const ctx = cv.getContext('2d');
+        const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const acc = ['#DCD3FF', '#FFD3E2', '#CDEFD9', '#FFD8C2', '#CFE6FF', '#FFF1B8'];
+        const frame = () => {
+          const p = anim.effect.getComputedTiming().progress;
+          ctx.clearRect(0, 0, cols, rows);
+          if (p == null || anim.playState === 'finished') return;
+          const R = p * end;
+          for (let j = 0; j < rows; j++) {
+            for (let i = 0; i < cols; i++) {
+              const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) - R;
+              if (d > band || d < -band) continue;
+              const th = (B[(j & 3) * 4 + (i & 3)] + 0.5) / 16;
+              const k = d >= 0 ? 1 - d / band : 1 + d / band;
+              if (th < k * k * 0.92) {
+                ctx.fillStyle = th < 0.14 * k ? acc[(i * 3 + j * 5) % 6] : (d >= 0 ? newBg : oldBg);
+                ctx.fillRect(i, j, 1, 1);
+              }
+            }
+          }
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+        anim.finished.then(() => ctx.clearRect(0, 0, cols, rows));
+      });
+    };
+    return {
+      t, artCls: s.dark ? 'pn' : 'pd',
+      showLoader: s.phase !== 'done', loaderOp: s.phase === 'reveal' ? 0 : 1, frameScale: s.phase === 'reveal' ? 6 : 1,
+      frameCls: 'c' + (Math.floor(s.pct / 9) % 6),
+      digits: pad.split('').map((c) => ({ v: Number(c) })),
+      d1: base, d2: base + 0.08, d3: base + 0.16, d4: base + 0.24,
+      clock: ny.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + ' NY',
+      toggleTheme,
+      buzz: [...words, ...words].map((label, i) => ({ label, bg: P[i % P.length] })),
+      schools: [
+        { school: 'Stony Brook University', degree: 'M.S. Computer Science', place: 'stony brook, ny', when: '2026 — 2028', bg: P[1], note: 'state university of new york', courses: ['CSE 509 · System Security', 'CSE 519 · Data Science', 'Database Systems', 'Machine Learning'].map((n) => ({ n })) },
+        { school: 'A. D. Patel Institute of Technology', degree: 'B.Tech Information Technology · CGPA 9.68 / 10', place: 'CVM University, Anand', when: '2022 — 2026', bg: P[2], note: 'certification: Cloud Computing, NPTEL (IIT Kharagpur)', courses: ['Operating Systems', 'Data Structures', 'Analysis of Algorithms', 'DBMS', 'Software Engineering', 'Artificial Intelligence', 'Machine Learning', 'Computer Networks', 'Information & Network Security', 'UI/UX Design', 'Cloud Computing'].map((n) => ({ n })) }
+      ],
+      eggRot: s.egg * 72,
+      eggClick: () => {
+        const n = s.egg + 1;
+        if (n < 5) { this.setState({ egg: n }); return; }
+        const kinds = 15;
+        this.setState({ egg: 0, toast: true });
+        const fake = { currentTarget: { getBoundingClientRect: () => ({ left: 0, top: 0, width: 1, height: 1 }) } };
+        for (let k = 0; k < kinds; k++) setTimeout(() => this.flower(fake, 'hero'), k * 90);
+        clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: false }), 3200);
+      },
+      toastOn: s.toast,
+      kissMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.setState({ kiss: true, kx: e.clientX - r.left + 14, ky: e.clientY - r.top - 44 }); },
+      kissLeave: () => this.setState({ kiss: false }),
+      kx: s.kx, ky: s.ky, kissOp: s.kiss ? 1 : 0, kissScale: s.kiss ? 1 : 0.4,
+      heroFlowers: s.hero, footFlowers: s.foot,
+      plantHero: (e) => this.flower(e, 'hero'), plantFoot: (e) => this.flower(e, 'foot'),
+      heroLabel: s.hero.length ? s.hero.length + (s.hero.length === 1 ? ' flower' : ' flowers') + ' and counting ✿' : 'tap anywhere to grow a pixel flower ✿',
+      footLabel: s.foot.length ? 'thanks for planting ' + s.foot.length + ' ✿' : 'plant something before you go ✿',
+      jobs: [
+        { org: 'OptimumBrew Technology', role: 'Software Engineer Intern · SaaS design platform', when: 'jan — apr 2026' },
+        { org: 'TatvaSoft', role: 'Software Engineering Intern', when: 'jun 2025' },
+        { org: 'Stony Brook University', role: 'Graduate TA & creative communications (DI3)', when: '2026 — now' },
+        { org: 'Boom Socials', role: 'Photographer, content creator & cinematographer', when: 'jan — jun 2025' },
+        { org: 'Spectrum Tech Fest', role: 'Creative lead', when: '2024' },
+        { org: 'rough.co.in', role: 'Visual designer', when: 'feb — aug 2023' }
+      ],
+      skills,
+      projects: projects.map((p, i) => ({ ...p, color: s.hov === -1 || s.hov === i ? t.fg : t.mute, enter: () => this.setState({ hov: i }) })),
+      onMove: (e) => { const r = e.currentTarget.getBoundingClientRect(); this.setState({ px: e.clientX - r.left - 130, py: e.clientY - r.top - 85 }); },
+      onLeave: () => this.setState({ hov: -1 }),
+      px: s.px, py: s.py, prevCls: s.hov >= 0 ? projects[s.hov].cls : 'c0',
+      pop: s.hov >= 0 ? 1 : 0, pscale: s.hov >= 0 ? 1 : 0.8, prot: s.hov % 2 ? 3 : -3,
+      posts: [
+        { href: 'Post.dc.html', date: 'dec 2026', read: '3 min', title: 'This blog is just markdown', dek: 'How a .md file in the repo becomes a post on this site.', bg: P[1] },
+        { href: 'Blog.dc.html', date: '[date]', read: '[n] min', title: '[Your post title]', dek: '[One-line summary from the frontmatter]', bg: P[0] },
+        { href: 'Blog.dc.html', date: '[date]', read: '[n] min', title: '[Your post title]', dek: '[One-line summary from the frontmatter]', bg: P[2] }
+      ],
+      socials: [
+        { name: 'Email', handle: 'dharmbharodiya@gmail.com', href: 'mailto:dharmbharodiya@gmail.com', bg: P[4] },
+        { name: 'GitHub', handle: 'DharmBharodiya', href: 'https://github.com/DharmBharodiya', bg: P[3] },
+        { name: 'LinkedIn', handle: 'dharm-bharodiya', href: 'https://www.linkedin.com/in/dharm-bharodiya-8133711b0', bg: P[1] },
+        { name: 'Instagram', handle: '@456dharm', href: 'https://instagram.com/456dharm', bg: P[5] },
+        { name: 'Instagram (art)', handle: '@dharm_bharodiya', href: 'https://instagram.com/dharm_bharodiya', bg: P[0] }
+      ],
+      sendLabel: s.sent ? 'Sent — talk soon ✓' : 'Send message',
+      sendMsg: () => this.setState({ sent: true }),
+      copyLabel: s.copied ? 'Copied ✓' : 'Copy email',
+      copyEmail: () => { try { navigator.clipboard && navigator.clipboard.writeText('dharmbharodiya@gmail.com'); } catch (e) {} this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 1600); },
+      replay: () => { if (typeof window !== 'undefined') window.scrollTo(0, 0); this.start(); },
+      chatOpen: s.chat, chatBtn: s.chat ? 'Close' : 'Ask Sprout',
+      toggleChat: () => this.setState({ chat: !s.chat }),
+      msgs: s.msgs.map((m) => ({ text: m.text, side: m.who === 'me' ? 'flex-end' : 'flex-start', bg: m.who === 'me' ? t.fg : t.bg, fg: m.who === 'me' ? t.bg : t.fg })),
+      typing: s.typing,
+      chips: ['Open to internships?', 'Tell me about Nextin', 'AI work?', 'Does he paint?', 'Latest blog post?'].map((label) => ({ label, ask: () => this.ask(label) })),
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }), onKey: (e) => { if (e.key === 'Enter') this.ask(s.q); }, send: () => this.ask(s.q)
+    };
+  }
+}
+</script>
+</body>
+</html>

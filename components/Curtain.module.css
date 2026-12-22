@@ -1,0 +1,41 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  padding: 32px;
+  background: var(--lilac);
+  color: var(--ink-on-pastel);
+  font-size: 120px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  pointer-events: none;
+  animation: lift 0.9s 0.15s var(--ease-curtain) forwards;
+}
+
+@keyframes lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 900px) {
+  .curtain {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  .curtain {
+    font-size: 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+}

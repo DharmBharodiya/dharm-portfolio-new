@@ -1,0 +1,61 @@
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 64px var(--page-x) 0;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--mute);
+}
+
+.headline {
+  margin: 0;
+  max-width: 1240px;
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-tight);
+}
+
+.headline em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+}
+
+.headline :global(.ln):nth-child(2) > span {
+  animation-delay: 0.78s;
+}
+
+.headline :global(.ln):nth-child(3) > span {
+  animation-delay: 0.86s;
+}
+
+.headline :global(.ln):nth-child(4) > span {
+  animation-delay: 0.94s;
+  color: var(--mute);
+}
+
+.pill {
+  display: inline-block;
+  width: 1.5em;
+  height: 0.78em;
+  border-radius: 0.2em;
+  vertical-align: -0.04em;
+  background-position: 45% 30%;
+  transition: width 0.5s var(--ease-out);
+}
+
+.pill:hover {
+  width: 2.6em;
+}
+
+.pillLow {
+  background-position: 25% 90%;
+}

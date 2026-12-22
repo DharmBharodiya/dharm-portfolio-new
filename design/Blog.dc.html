@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dharm® — blog</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(dither),::view-transition-new(dither){animation:none}::view-transition-old(dither){display:none}
+.pd,.pn{image-rendering:pixelated;background-size:cover}
+.pd{background-image:url(/_blob/1449bf8b64e38aff472e93138b3606ef)}.pn{background-image:url(/_blob/6068a4c1f1be66afb629e385c616770f)}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}.u:hover{background-size:100% 1px}
+.curtain{animation:lift .9s .15s cubic-bezier(.7,0,.2,1) forwards}@keyframes lift{to{transform:translateY(-100%)}}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ln>span{display:block;animation:up 1s .7s cubic-bezier(.2,.8,.2,1) both}
+.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@supports (animation-timeline: view()){.rv{animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.card{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+@media (max-width:1100px){.r-cols{column-count:3!important}.r-g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r-xxl{font-size:120px!important}.r-wrow{grid-template-columns:48px minmax(0,1fr) 220px 28px!important}.r-wrow>:nth-child(3){display:none}}
+@media (max-width:900px){.r-hdr{grid-template-columns:1fr auto!important;padding:12px 18px!important;row-gap:10px!important}.r-hdr>nav{grid-column:1/-1;grid-row:2;overflow-x:auto;gap:18px!important;padding-bottom:2px}.r-stack,.r-two{grid-template-columns:minmax(0,1fr)!important}.r-g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r-top{padding-top:96px!important}.r-xxl{font-size:96px!important}.r-xl{font-size:72px!important}.r-l{font-size:48px!important}}
+@media (max-width:600px){.r-top,.r-pad{padding-left:18px!important;padding-right:18px!important;flex-wrap:wrap}.r-top{padding-top:72px!important}.r-mar{margin-left:18px!important;margin-right:18px!important}.r-bleed{margin-left:-18px!important;margin-right:-18px!important;padding-left:18px!important;padding-right:18px!important}.r-card{padding:24px!important}.r-g3,.r-g4{grid-template-columns:minmax(0,1fr)!important}.r-cols{column-count:2!important;column-gap:10px!important}.r-hdr>div>span:first-child{display:none}
+.r-xxl{font-size:68px!important}.r-xl{font-size:48px!important}.r-l{font-size:38px!important}.r-m{font-size:28px!important}.r-s{font-size:24px!important}.r-h1{height:240px!important}.r-h2{height:300px!important}.r-chat{width:calc(100vw - 36px)!important}.r-full{width:100%!important}
+.r-prow{grid-template-columns:32px minmax(0,1fr) 20px!important}.r-prow>:nth-child(3){grid-column:2;grid-row:2}.r-prow>:nth-child(4){grid-column:3;grid-row:1}
+.r-wrow{grid-template-columns:32px minmax(0,1fr) 24px!important}.r-wrow>:nth-child(3){display:block;grid-column:2;grid-row:2}.r-wrow>:nth-child(4){grid-column:2;grid-row:3}.r-wrow>:nth-child(5){grid-column:3;grid-row:1}.r-wexp{grid-template-columns:minmax(0,1fr)!important}.r-wexp>span:first-child{display:none}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 1350px; background: {{ t.bg }}; color: {{ t.fg }}; font-family: 'Inter Tight', sans-serif; font-size: 15px; line-height: 1.5">
+<canvas id="dither-cv" aria-hidden="true" style="position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 300; pointer-events: none; image-rendering: pixelated; view-transition-name: dither"></canvas>
+<div class="curtain r-xl" aria-hidden="true" style="position: fixed; inset: 0; z-index: 100; background: {{ t.lilac }}; color: #1F1D1A; display: flex; align-items: flex-end; padding: 32px; font-size: 120px; font-weight: 500; letter-spacing: -0.05em; line-height: 1; pointer-events: none">Blog</div>
+<header style="position: sticky; top: 0; z-index: 40; background: {{ t.glass }}; backdrop-filter: blur(12px); border-bottom: 1px solid {{ t.line }}">
+<div class="r-hdr r-pad" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 14px 32px">
+<a href="Main.dc.html" style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em">dharm<sup style="font-size: 10px; font-weight: 400">®</sup></a>
+<nav style="display: flex; gap: 24px; font-size: 14px; color: {{ t.mute }}"><a class="u" href="Main.dc.html">Home</a><a class="u" href="Main.dc.html#about">About</a><a class="u" href="Work.dc.html">Work</a><a class="u" href="Gallery.dc.html">Gallery</a><a href="Blog.dc.html" style="color: {{ t.fg }}">Blog</a><a class="u" href="Main.dc.html#contact">Contact</a></nav>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 14px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">
+<span>stony brook, ny</span>
+<button onClick="{{ toggleTheme }}" aria-label="Switch light or dark mode" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.card }}; font-size: 11px">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: {{ t.butter }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="{{ t.glyph }}" fill="#1F1D1A"/></svg></span>{{ t.label }}</button>
+</div>
+</div>
+</header>
+<main class="r-pad" style="padding: 64px 32px 0">
+<div style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}"><span>[04] blog</span><span>notes on building &amp; making</span><span>est. 2026</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 32px; margin-top: 36px">
+<h1 class="r-xxl" style="margin: 0; font-size: 170px; font-weight: 500; line-height: 0.9; letter-spacing: -0.06em"><span class="ln"><span>Notes<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; color: {{ t.mute }}">.</span></span></span></h1>
+<div class="r-full" style="display: flex; flex-direction: column; gap: 10px; width: 360px; padding-bottom: 12px">
+<label for="blog-q" style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">search posts</label>
+<input id="blog-q" value="{{ q }}" onChange="{{ onQ }}" placeholder="markdown, systems, art…" style="min-height: 46px; padding: 0 16px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.card }}; font-size: 15px">
+</div>
+</div>
+<div role="group" aria-label="Filter by tag" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 44px">
+<sc-for list="{{ tags }}" as="g" hint-placeholder-count="5"><button onClick="{{ g.pick }}" aria-pressed="{{ g.on }}" style="min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid {{ g.border }}; background: {{ g.bg }}; color: {{ g.fg }}; font-size: 13px">{{ g.label }}</button></sc-for>
+</div>
+<div class="r-g3" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 24px">
+<sc-for list="{{ posts }}" as="p" hint-placeholder-count="4">
+<a href="{{ p.href }}" class="card" style="display: flex; flex-direction: column; gap: 14px; padding: 24px; border-radius: 18px; background: {{ p.bg }}; color: #1F1D1A; min-height: 240px">
+<span style="display: flex; justify-content: space-between; font-family: 'Geist Mono', monospace; font-size: 11px; color: #5C5850"><span>{{ p.date }}</span><span>{{ p.read }}</span></span>
+<span style="font-size: 28px; font-weight: 500; letter-spacing: -0.03em; line-height: 1.1">{{ p.title }}</span>
+<span style="font-size: 14.5px; color: #4D4943">{{ p.dek }}</span>
+<span style="margin-top: auto; display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{ p.tagList }}" as="x" hint-placeholder-count="2"><span style="padding: 3px 9px; border-radius: 999px; background: rgba(255,255,255,.6); font-family: 'Geist Mono', monospace; font-size: 10.5px">#{{ x.n }}</span></sc-for></span>
+</a>
+</sc-for>
+</div>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><p style="margin: 24px 0 0; font-size: 15px; color: {{ t.mute }}">No posts match that yet.</p></sc-if>
+
+
+</main>
+<footer style="margin-top: 120px">
+<div class="{{ artCls }}" aria-hidden="true" style="height: 220px; background-position: 50% 100%"></div>
+<div class="r-pad" style="display: flex; justify-content: space-between; padding: 16px 32px; border-top: 1px solid {{ t.line }}; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}"><span>© 2026 dharm bharodiya</span><span>made with code &amp; colors</span><a class="u" href="Main.dc.html">back home ↑</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1350}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: true, tag: 'all', q: '' }; }
+  renderVals() {
+    const t = this.state.dark
+      ? { bg: '#14131A', fg: '#F1EEF6', mute: '#9C98A8', line: '#26242E', card: '#1B1A22', glass: 'rgba(20,19,26,.78)', paper: '#24222D', peach: '#E9C3AE', lilac: '#C9BEF2', mint: '#B7E3C8', pink: '#EDB9CC', butter: '#F2E3A4', label: 'dark', glyph: 'M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h3v1H2zM5 5h2v1H5z' }
+      : { bg: '#FBF8F3', fg: '#1F1D1A', mute: '#7A756D', line: '#ECE6DC', card: '#FFFFFF', glass: 'rgba(251,248,243,.8)', paper: '#FFFDF8', peach: '#FFD8C2', lilac: '#DCD3FF', mint: '#CDEFD9', pink: '#FFD3E2', butter: '#FFF1B8', label: 'light', glyph: 'M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM2 2h3v3H2zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z' };
+    const toggleTheme = (e) => {
+      const go = () => new Promise((res) => this.setState({ dark: !this.state.dark }, res));
+      const doc = typeof document !== 'undefined' ? document : null;
+      if (!doc || !doc.startViewTransition || !e || !e.currentTarget) { go(); return; }
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const W = innerWidth, H = innerHeight, band = 150;
+      const end = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + band;
+      const oldBg = t.bg, newBg = this.state.dark ? '#FBF8F3' : '#14131A';
+      const vt = doc.startViewTransition(go);
+      vt.ready.then(() => {
+        const anim = doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        const cv = doc.getElementById('dither-cv');
+        if (!cv || !cv.getContext) return;
+        const C = 8, cols = Math.ceil(W / C), rows = Math.ceil(H / C);
+        cv.width = cols; cv.height = rows;
+        const ctx = cv.getContext('2d');
+        const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const acc = ['#DCD3FF', '#FFD3E2', '#CDEFD9', '#FFD8C2', '#CFE6FF', '#FFF1B8'];
+        const frame = () => {
+          const p = anim.effect.getComputedTiming().progress;
+          ctx.clearRect(0, 0, cols, rows);
+          if (p == null || anim.playState === 'finished') return;
+          const R = p * end;
+          for (let j = 0; j < rows; j++) {
+            for (let i = 0; i < cols; i++) {
+              const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) - R;
+              if (d > band || d < -band) continue;
+              const th = (B[(j & 3) * 4 + (i & 3)] + 0.5) / 16;
+              const k = d >= 0 ? 1 - d / band : 1 + d / band;
+              if (th < k * k * 0.92) {
+                ctx.fillStyle = th < 0.14 * k ? acc[(i * 3 + j * 5) % 6] : (d >= 0 ? newBg : oldBg);
+                ctx.fillRect(i, j, 1, 1);
+              }
+            }
+          }
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+        anim.finished.then(() => ctx.clearRect(0, 0, cols, rows));
+      });
+    };
+    const s = this.state;
+    const P = ['#FFD8C2', '#DCD3FF', '#CDEFD9', '#CFE6FF', '#FFF1B8', '#FFD3E2'];
+    const all = [
+      { href: 'Post.dc.html', date: 'dec 15, 2026', read: '3 min', title: 'This blog is just markdown', dek: 'How a .md file in the repo becomes a post on this site.', tags: ['meta', 'nextjs'] },
+      { href: '#post', date: '[date]', read: '[n] min', title: '[Post title]', dek: '[Summary from frontmatter]', tags: ['systems'] },
+      { href: '#post', date: '[date]', read: '[n] min', title: '[Post title]', dek: '[Summary from frontmatter]', tags: ['art'] },
+      { href: '#post', date: '[date]', read: '[n] min', title: '[Post title]', dek: '[Summary from frontmatter]', tags: ['ai'] }
+    ];
+    const q = s.q.toLowerCase();
+    const list = all.filter((p) => (s.tag === 'all' || p.tags.includes(s.tag)) && (!q || (p.title + ' ' + p.dek + ' ' + p.tags.join(' ')).toLowerCase().includes(q)));
+    return {
+      t, toggleTheme, artCls: s.dark ? 'pn' : 'pd',
+      q: s.q, onQ: (e) => this.setState({ q: e.target.value }),
+      tags: ['all', 'meta', 'systems', 'ai', 'art'].map((k) => ({ label: k === 'all' ? 'All' : '#' + k, on: s.tag === k, bg: s.tag === k ? t.fg : 'transparent', fg: s.tag === k ? t.bg : t.fg, border: s.tag === k ? t.fg : t.line, pick: () => this.setState({ tag: k }) })),
+      posts: list.map((p, i) => ({ ...p, bg: P[(i + 1) % P.length], tagList: p.tags.map((n) => ({ n })) })),
+      empty: list.length === 0
+    };
+  }
+}
+</script>
+</body>
+</html>

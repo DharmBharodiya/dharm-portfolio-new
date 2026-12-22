@@ -1,0 +1,38 @@
+.toggle {
+  position: relative;
+  min-height: 36px;
+  padding: 0 12px 0 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: var(--text-label);
+}
+
+/* 36px pill, 44px touch target */
+.toggle::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+
+.face {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--butter);
+  color: var(--ink-on-pastel);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:global([data-theme="dark"]) .light,
+:global([data-theme="light"]) .dark {
+  display: none;
+}

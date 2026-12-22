@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dharm® — this blog is just markdown</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(dither),::view-transition-new(dither){animation:none}::view-transition-old(dither){display:none}
+.pd,.pn{image-rendering:pixelated;background-size:cover}
+.pd{background-image:url(/_blob/1449bf8b64e38aff472e93138b3606ef)}.pn{background-image:url(/_blob/6068a4c1f1be66afb629e385c616770f)}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}.u:hover{background-size:100% 1px}
+.curtain{animation:lift .9s .15s cubic-bezier(.7,0,.2,1) forwards}@keyframes lift{to{transform:translateY(-100%)}}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ln>span{display:block;animation:up 1s .7s cubic-bezier(.2,.8,.2,1) both}
+.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@supports (animation-timeline: view()){.rv{animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.card{transition:transform .3s cubic-bezier(.3,1.5,.5,1)}.card:hover{transform:translateY(-4px) rotate(-.6deg)}
+@media (max-width:1100px){.r-cols{column-count:3!important}.r-g4{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r-xxl{font-size:120px!important}.r-wrow{grid-template-columns:48px minmax(0,1fr) 220px 28px!important}.r-wrow>:nth-child(3){display:none}}
+@media (max-width:900px){.r-hdr{grid-template-columns:1fr auto!important;padding:12px 18px!important;row-gap:10px!important}.r-hdr>nav{grid-column:1/-1;grid-row:2;overflow-x:auto;gap:18px!important;padding-bottom:2px}.r-stack,.r-two{grid-template-columns:minmax(0,1fr)!important}.r-g3{grid-template-columns:repeat(2,minmax(0,1fr))!important}.r-top{padding-top:96px!important}.r-xxl{font-size:96px!important}.r-xl{font-size:72px!important}.r-l{font-size:48px!important}}
+@media (max-width:600px){.r-top,.r-pad{padding-left:18px!important;padding-right:18px!important;flex-wrap:wrap}.r-top{padding-top:72px!important}.r-mar{margin-left:18px!important;margin-right:18px!important}.r-bleed{margin-left:-18px!important;margin-right:-18px!important;padding-left:18px!important;padding-right:18px!important}.r-card{padding:24px!important}.r-g3,.r-g4{grid-template-columns:minmax(0,1fr)!important}.r-cols{column-count:2!important;column-gap:10px!important}.r-hdr>div>span:first-child{display:none}
+.r-xxl{font-size:68px!important}.r-xl{font-size:48px!important}.r-l{font-size:38px!important}.r-m{font-size:28px!important}.r-s{font-size:24px!important}.r-h1{height:240px!important}.r-h2{height:300px!important}.r-chat{width:calc(100vw - 36px)!important}.r-full{width:100%!important}
+.r-prow{grid-template-columns:32px minmax(0,1fr) 20px!important}.r-prow>:nth-child(3){grid-column:2;grid-row:2}.r-prow>:nth-child(4){grid-column:3;grid-row:1}
+.r-wrow{grid-template-columns:32px minmax(0,1fr) 24px!important}.r-wrow>:nth-child(3){display:block;grid-column:2;grid-row:2}.r-wrow>:nth-child(4){grid-column:2;grid-row:3}.r-wrow>:nth-child(5){grid-column:3;grid-row:1}.r-wexp{grid-template-columns:minmax(0,1fr)!important}.r-wexp>span:first-child{display:none}}
+</style>
+</helmet>
+<div style="position: relative; min-height: 2200px; background: {{ t.bg }}; color: {{ t.fg }}; font-family: 'Inter Tight', sans-serif; font-size: 15px; line-height: 1.5">
+<canvas id="dither-cv" aria-hidden="true" style="position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 300; pointer-events: none; image-rendering: pixelated; view-transition-name: dither"></canvas>
+<header style="position: sticky; top: 0; z-index: 40; background: {{ t.glass }}; backdrop-filter: blur(12px); border-bottom: 1px solid {{ t.line }}">
+<div class="r-hdr r-pad" style="display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px; padding: 14px 32px">
+<a href="Main.dc.html" style="font-size: 18px; font-weight: 600; letter-spacing: -0.02em">dharm<sup style="font-size: 10px; font-weight: 400">®</sup></a>
+<nav style="display: flex; gap: 24px; font-size: 14px; color: {{ t.mute }}"><a class="u" href="Main.dc.html">Home</a><a class="u" href="Main.dc.html#about">About</a><a class="u" href="Work.dc.html">Work</a><a class="u" href="Gallery.dc.html">Gallery</a><a href="Blog.dc.html" style="color: {{ t.fg }}">Blog</a><a class="u" href="Main.dc.html#contact">Contact</a></nav>
+<div style="display: flex; justify-content: flex-end; align-items: center; gap: 14px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">
+<span>stony brook, ny</span>
+<button onClick="{{ toggleTheme }}" aria-label="Switch light or dark mode" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.card }}; font-size: 11px">
+<span style="width: 24px; height: 24px; border-radius: 50%; background: {{ t.butter }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="{{ t.glyph }}" fill="#1F1D1A"/></svg></span>{{ t.label }}</button>
+</div>
+</div>
+</header>
+<div aria-hidden="true" style="position: sticky; top: 65px; z-index: 39; height: 3px; background: {{ t.line }}"><div style="height: 3px; width: {{ progress }}%; background: {{ t.lilac }}; transition: width .15s"></div></div>
+<main class="r-pad r-stack" style="padding: 72px 32px 0; display: grid; grid-template-columns: 1fr minmax(0, 700px) 1fr; gap: 32px">
+<aside style="display: flex; flex-direction: column; gap: 8px; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}; padding-top: 8px">
+<a class="u" href="Blog.dc.html" style="align-self: flex-start">← all notes</a>
+</aside>
+<article style="display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.7">
+<div style="display: flex; gap: 12px; font-family: 'Geist Mono', monospace; font-size: 11.5px; color: {{ t.mute }}"><span>dec 15, 2026</span><span>·</span><span>3 min read</span><span>·</span><span>#meta #nextjs</span></div>
+<h1 class="r-l" style="margin: 0; font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -0.045em">This blog is just <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400">markdown.</span></h1>
+<p style="margin: 0; font-size: 21px; color: {{ t.mute }}">I wanted writing here to be as easy as writing a note, so every post on this site is a single markdown file in the repo.</p>
+<div class="{{ artCls }}" aria-hidden="true" style="height: 260px; border-radius: 18px; background-position: 40% 70%"></div>
+<h2 style="margin: 20px 0 0; font-size: 30px; font-weight: 500; letter-spacing: -0.03em">The idea</h2>
+<p style="margin: 0">Posts live in <code style="font-family: 'Geist Mono', monospace; font-size: 15px; padding: 2px 6px; border-radius: 6px; background: {{ t.butter }}; color: #1F1D1A">content/blog/</code>. Each file starts with a small block of frontmatter for the title, date, summary and tags, then the post is plain markdown.</p>
+<pre style="margin: 0; padding: 20px 22px; border-radius: 14px; background: {{ t.card }}; border: 1px solid {{ t.line }}; font-family: 'Geist Mono', monospace; font-size: 13.5px; line-height: 1.7; overflow-x: auto">---
+title: "This blog is just markdown"
+date: "2026-12-15"
+tags: [meta, nextjs]
+---</pre>
+<h2 style="margin: 20px 0 0; font-size: 30px; font-weight: 500; letter-spacing: -0.03em">What happens on push</h2>
+<p style="margin: 0">At build time the site reads every file in that folder, parses the frontmatter, skips anything marked <code style="font-family: 'Geist Mono', monospace; font-size: 15px; padding: 2px 6px; border-radius: 6px; background: {{ t.butter }}; color: #1F1D1A">draft: true</code>, sorts by date and generates a static page for each post. Pushing to GitHub triggers a Vercel rebuild, so publishing is just <em>git push</em>.</p>
+<blockquote style="margin: 0; padding: 6px 0 6px 22px; border-left: 3px solid {{ t.lilac }}; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; line-height: 1.35">No CMS, no database: the repo is the source of truth.</blockquote>
+<h2 style="margin: 20px 0 0; font-size: 30px; font-weight: 500; letter-spacing: -0.03em">What's next</h2>
+<p style="margin: 0">[Write your own sign-off here: what you plan to post about.]</p>
+<div style="display: flex; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 24px; border-top: 1px solid {{ t.line }}">
+<a href="Blog.dc.html" style="display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">← back</span><span style="font-size: 18px; font-weight: 500">All notes</span></a>
+<button onClick="{{ clap }}" style="display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 0; background: {{ t.pink }}; color: #1F1D1A; font-size: 14px">✿ {{ claps }}</button>
+</div>
+</article>
+<span></span>
+</main>
+<footer style="margin-top: 120px">
+<div class="{{ artCls }}" aria-hidden="true" style="height: 220px; background-position: 50% 100%"></div>
+<div class="r-pad" style="display: flex; justify-content: space-between; padding: 16px 32px; border-top: 1px solid {{ t.line }}; font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}"><span>© 2026 dharm bharodiya</span><span>made with code &amp; colors</span><a class="u" href="Main.dc.html">back home ↑</a></div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: true, claps: 0, progress: 0 }; }
+  componentDidMount() {
+    if (typeof window === 'undefined') return;
+    this.onWin = () => { const h = document.documentElement; const max = h.scrollHeight - h.clientHeight; this.setState({ progress: max > 0 ? Math.round((h.scrollTop / max) * 100) : 0 }); };
+    window.addEventListener('scroll', this.onWin, { passive: true });
+  }
+  componentWillUnmount() { if (this.onWin) window.removeEventListener('scroll', this.onWin); }
+  renderVals() {
+    const t = this.state.dark
+      ? { bg: '#14131A', fg: '#F1EEF6', mute: '#9C98A8', line: '#26242E', card: '#1B1A22', glass: 'rgba(20,19,26,.78)', paper: '#24222D', peach: '#E9C3AE', lilac: '#C9BEF2', mint: '#B7E3C8', pink: '#EDB9CC', butter: '#F2E3A4', label: 'dark', glyph: 'M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h3v1H2zM5 5h2v1H5z' }
+      : { bg: '#FBF8F3', fg: '#1F1D1A', mute: '#7A756D', line: '#ECE6DC', card: '#FFFFFF', glass: 'rgba(251,248,243,.8)', paper: '#FFFDF8', peach: '#FFD8C2', lilac: '#DCD3FF', mint: '#CDEFD9', pink: '#FFD3E2', butter: '#FFF1B8', label: 'light', glyph: 'M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM2 2h3v3H2zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z' };
+    const toggleTheme = (e) => {
+      const go = () => new Promise((res) => this.setState({ dark: !this.state.dark }, res));
+      const doc = typeof document !== 'undefined' ? document : null;
+      if (!doc || !doc.startViewTransition || !e || !e.currentTarget) { go(); return; }
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const W = innerWidth, H = innerHeight, band = 150;
+      const end = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + band;
+      const oldBg = t.bg, newBg = this.state.dark ? '#FBF8F3' : '#14131A';
+      const vt = doc.startViewTransition(go);
+      vt.ready.then(() => {
+        const anim = doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        const cv = doc.getElementById('dither-cv');
+        if (!cv || !cv.getContext) return;
+        const C = 8, cols = Math.ceil(W / C), rows = Math.ceil(H / C);
+        cv.width = cols; cv.height = rows;
+        const ctx = cv.getContext('2d');
+        const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const acc = ['#DCD3FF', '#FFD3E2', '#CDEFD9', '#FFD8C2', '#CFE6FF', '#FFF1B8'];
+        const frame = () => {
+          const p = anim.effect.getComputedTiming().progress;
+          ctx.clearRect(0, 0, cols, rows);
+          if (p == null || anim.playState === 'finished') return;
+          const R = p * end;
+          for (let j = 0; j < rows; j++) {
+            for (let i = 0; i < cols; i++) {
+              const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) - R;
+              if (d > band || d < -band) continue;
+              const th = (B[(j & 3) * 4 + (i & 3)] + 0.5) / 16;
+              const k = d >= 0 ? 1 - d / band : 1 + d / band;
+              if (th < k * k * 0.92) {
+                ctx.fillStyle = th < 0.14 * k ? acc[(i * 3 + j * 5) % 6] : (d >= 0 ? newBg : oldBg);
+                ctx.fillRect(i, j, 1, 1);
+              }
+            }
+          }
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+        anim.finished.then(() => ctx.clearRect(0, 0, cols, rows));
+      });
+    };
+    const s = this.state;
+    return {
+      t, toggleTheme, artCls: s.dark ? 'pn' : 'pd',
+      progress: s.progress,
+      claps: s.claps === 0 ? 'Leave a flower' : s.claps + (s.claps === 1 ? ' flower' : ' flowers'),
+      clap: () => this.setState({ claps: Math.min(s.claps + 1, 50) })
+    };
+  }
+}
+</script>
+</body>
+</html>

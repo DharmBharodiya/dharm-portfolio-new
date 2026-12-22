@@ -1,0 +1,27 @@
+.intro {
+  padding: 64px var(--page-x) 0;
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 16px;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--mute);
+}
+
+.title {
+  margin: 36px 0 0;
+  font-size: var(--text-h1);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: var(--tracking-display);
+}
+
+.title em {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  color: var(--mute);
+}
