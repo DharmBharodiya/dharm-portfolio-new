@@ -1,0 +1,49 @@
+.work {
+  padding: var(--section-gap) var(--page-x) 0;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 320px 24px;
+  align-items: baseline;
+  gap: 16px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Hovering one row dims the others */
+.list:hover .project:not(:hover) {
+  color: var(--mute);
+}
+
+.name {
+  font-size: 44px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.what {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+@media (max-width: 600px) {
+  .project {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .what {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .arrow {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}

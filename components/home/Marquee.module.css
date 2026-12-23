@@ -1,0 +1,56 @@
+.marquee {
+  margin-top: 40px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: slide 32s linear infinite;
+}
+
+.track:hover {
+  animation-play-state: paused;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  /* the trailing gap makes both rows exactly half the track */
+  padding: 0 10px 0 0;
+  list-style: none;
+}
+
+.row li {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-on-pastel);
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Standing still, so show every item instead of cutting the row off */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    width: auto;
+    padding: 0 var(--page-x);
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  .row[aria-hidden] {
+    display: none;
+  }
+}

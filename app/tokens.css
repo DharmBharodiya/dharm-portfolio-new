@@ -86,3 +86,14 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --theme-duration: 0ms; }
 }
+
+:root {
+  /* small chip sitting on a pastel card, in both themes */
+  --chip-on-pastel: rgba(255, 255, 255, 0.6);
+  /* height of the sticky header, for anything that sticks below it */
+  --header-h: 65px;
+}
+
+@media (max-width: 900px) {
+  :root { --header-h: 93px; }
+}

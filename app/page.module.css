@@ -10,9 +10,6 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 16px;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--mute);
 }
 
 .headline {
@@ -58,4 +55,32 @@
 
 .pillLow {
   background-position: 25% 90%;
+}
+
+.garden {
+  position: relative;
+  height: 360px;
+  margin: 32px var(--page-x) 0;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background-position: 50% 100%;
+}
+
+.caption {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+}
+
+@media (max-width: 600px) {
+  .garden {
+    height: 240px;
+  }
 }

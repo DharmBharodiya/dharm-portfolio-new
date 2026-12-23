@@ -1,4 +1,12 @@
 import Curtain from "@/components/Curtain";
+import About from "@/components/home/About";
+import Contact from "@/components/home/Contact";
+import Education from "@/components/home/Education";
+import GalleryTeaser from "@/components/home/GalleryTeaser";
+import Marquee from "@/components/home/Marquee";
+import Notes from "@/components/home/Notes";
+import SelectedWork from "@/components/home/SelectedWork";
+import Toolbox from "@/components/home/Toolbox";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -6,7 +14,7 @@ export default function Home() {
     <>
       <main>
         <section className={styles.hero}>
-          <div className={styles.labels}>
+          <div className={`label ${styles.labels}`}>
             <span>[01] index</span>
             <span>engineering × art</span>
             <span>©2026</span>
@@ -36,6 +44,17 @@ export default function Home() {
             </span>
           </h1>
         </section>
+        <Marquee />
+        <div className={`art ${styles.garden}`}>
+          <span className={styles.caption}>dithered by hand, in code</span>
+        </div>
+        <About />
+        <Education />
+        <Toolbox />
+        <SelectedWork />
+        <GalleryTeaser />
+        <Notes />
+        <Contact />
       </main>
       <Curtain label="Home" />
     </>

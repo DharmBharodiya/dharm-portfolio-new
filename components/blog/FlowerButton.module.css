@@ -1,0 +1,12 @@
+.flower {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--pink);
+  color: var(--ink-on-pastel);
+  font-size: 14px;
+}

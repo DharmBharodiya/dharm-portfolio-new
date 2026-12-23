@@ -1,0 +1,88 @@
+.about {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  padding: var(--section-gap) var(--page-x) 0;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  background-position: 65% 100%;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.lead {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.body {
+  margin: 0;
+  max-width: 680px;
+  font-size: var(--text-lead);
+  line-height: 1.6;
+  color: var(--mute);
+}
+
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jobs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.org {
+  font-weight: 500;
+}
+
+.role {
+  font-size: 13.5px;
+  color: var(--mute);
+}
+
+@media (max-width: 900px) {
+  .about,
+  .jobs {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portrait {
+    max-width: 340px;
+  }
+}
+
+@media (max-width: 600px) {
+  .lead {
+    font-size: 24px;
+  }
+
+  .portrait {
+    max-width: none;
+  }
+}

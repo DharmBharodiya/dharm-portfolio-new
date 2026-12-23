@@ -1,0 +1,108 @@
+.teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 56px;
+  align-items: center;
+  padding: var(--section-gap) var(--page-x) 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+}
+
+.body {
+  margin: 0;
+  max-width: 420px;
+  font-size: 16px;
+  color: var(--mute);
+}
+
+.button {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.pile {
+  position: relative;
+  display: block;
+  height: 380px;
+}
+
+.pile img {
+  position: absolute;
+  left: 6%;
+  top: 30px;
+  width: 44%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--lilac);
+  transform: rotate(-6deg);
+  box-shadow: 0 18px 40px
+    color-mix(in srgb, var(--ink-on-pastel) 14%, transparent);
+}
+
+.pile img:nth-of-type(2) {
+  left: 30%;
+  top: 0;
+  background: var(--mint);
+  transform: rotate(3deg);
+}
+
+.pile img:nth-of-type(3) {
+  left: 54%;
+  top: 40px;
+  width: 40%;
+  aspect-ratio: 1;
+  background: var(--pink);
+  transform: rotate(8deg);
+}
+
+.tape {
+  position: absolute;
+  left: 36%;
+  top: -10px;
+  width: 90px;
+  height: 22px;
+  background: var(--butter);
+  opacity: 0.85;
+  transform: rotate(-4deg);
+}
+
+@media (max-width: 900px) {
+  .teaser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* one column makes the photos wider, so let the pile grow with them */
+  .pile {
+    height: auto;
+    aspect-ratio: 1.7;
+  }
+}
+
+@media (max-width: 600px) {
+  .pile {
+    height: 300px;
+    aspect-ratio: auto;
+  }
+}

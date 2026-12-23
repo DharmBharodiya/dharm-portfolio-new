@@ -1,0 +1,165 @@
+.count {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+.dek {
+  margin: 22px 0 0;
+  max-width: 560px;
+  font-size: 18px;
+  color: var(--mute);
+}
+
+.work {
+  padding: 52px var(--page-x) 0;
+}
+
+.list {
+  margin-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.project {
+  border-bottom: 1px solid var(--line);
+}
+
+.heading {
+  margin: 0;
+  font: inherit;
+}
+
+.toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 280px 270px 32px;
+  gap: 16px;
+  align-items: baseline;
+  padding: 26px 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+}
+
+/* Hovering one row dims the others */
+.list:has(.toggle:hover) .toggle:not(:hover) {
+  color: var(--mute);
+}
+
+.name {
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.what {
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.metric {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  color: var(--ink-on-pastel);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  white-space: nowrap;
+}
+
+.plus {
+  font-size: 20px;
+  text-align: center;
+  transition: transform 0.35s;
+}
+
+.toggle[aria-expanded="true"] .plus {
+  transform: rotate(45deg);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  padding: 0 0 30px 76px;
+}
+
+.details[hidden] {
+  display: none;
+}
+
+.details ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.55;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.link {
+  position: relative;
+  font-size: 14px;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
+@media (max-width: 1100px) {
+  .toggle {
+    grid-template-columns: 48px minmax(0, 1fr) 270px 28px;
+  }
+
+  .what {
+    display: none;
+  }
+
+  .details {
+    padding-left: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  .toggle {
+    grid-template-columns: 32px minmax(0, 1fr) 24px;
+  }
+
+  .name {
+    font-size: 28px;
+  }
+
+  .what {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .metricCell {
+    grid-column: 2;
+    grid-row: 3;
+  }
+
+  .plus {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .details {
+    grid-template-columns: minmax(0, 1fr);
+    padding-left: 0;
+  }
+}

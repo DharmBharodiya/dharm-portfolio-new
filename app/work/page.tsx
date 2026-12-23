@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Curtain from "@/components/Curtain";
-import PageIntro from "@/components/PageIntro";
+import Experiments from "@/components/work/Experiments";
+import WorkList from "@/components/work/WorkList";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = { title: "work" };
 
@@ -8,10 +11,13 @@ export default function Work() {
   return (
     <>
       <main>
-        <PageIntro
-          labels={["[02] work", "systems · applied AI · product", "2025 — now"]}
-          title={"Work"}
-        />
+        <WorkList />
+        <Experiments />
+        <div className={styles.next}>
+          <Link href="/gallery">
+            Next: <em className="serif">the sketchbook</em> →
+          </Link>
+        </div>
       </main>
       <Curtain label="Work" />
     </>

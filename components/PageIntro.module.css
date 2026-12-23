@@ -7,21 +7,43 @@
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 16px;
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
-  color: var(--mute);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 32px;
+  margin-top: 36px;
 }
 
 .title {
-  margin: 36px 0 0;
+  margin: 0;
   font-size: var(--text-h1);
   font-weight: 500;
   line-height: 0.9;
   letter-spacing: var(--tracking-display);
 }
 
+.big {
+  font-size: 170px;
+}
+
 .title em {
   font-family: var(--font-serif);
   font-weight: 400;
   color: var(--mute);
+}
+
+@media (max-width: 1100px) {
+  .title {
+    font-size: 120px;
+  }
+}
+
+@media (max-width: 900px) {
+  .title {
+    font-size: var(--text-h1);
+  }
 }

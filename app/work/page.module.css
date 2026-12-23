@@ -1,0 +1,25 @@
+.next {
+  margin: 150px var(--page-x) 0;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line);
+  font-size: 96px;
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+}
+
+.next em {
+  color: var(--mute);
+}
+
+@media (max-width: 900px) {
+  .next {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  .next {
+    font-size: 48px;
+  }
+}

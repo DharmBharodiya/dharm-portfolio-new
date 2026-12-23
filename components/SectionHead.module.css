@@ -1,0 +1,26 @@
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.head a {
+  position: relative;
+  font-size: 14px;
+  color: var(--mute);
+}
+
+.head a::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}

@@ -1,0 +1,87 @@
+.main {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 700px) 1fr;
+  gap: 32px;
+  /* 3px for the reading progress bar */
+  padding: 75px var(--page-x) 0;
+}
+
+.aside {
+  padding-top: 8px;
+}
+
+.back {
+  position: relative;
+  white-space: nowrap;
+}
+
+/* 44px touch target without changing the layout */
+.back::after {
+  content: "";
+  position: absolute;
+  inset: -15px -8px;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--mute);
+}
+
+.title {
+  margin: 0;
+  font-size: 64px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: break-word;
+}
+
+.end {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.all {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.all :global(.label) {
+  font-weight: 400;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .title {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  .title {
+    font-size: 38px;
+  }
+}

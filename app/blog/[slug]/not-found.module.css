@@ -1,0 +1,7 @@
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 36px;
+  font-size: var(--text-lead);
+}
