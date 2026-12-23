@@ -5,7 +5,7 @@ import styles from "./Education.module.css";
 
 export default function Education() {
   return (
-    <section id="education" className={`rv ${styles.education}`}>
+    <section id="education" className={`rv later ${styles.education}`}>
       <SectionHead title="Education">
         <span className="label">[03] where I learned it</span>
       </SectionHead>

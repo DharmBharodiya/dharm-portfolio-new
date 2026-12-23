@@ -5,7 +5,12 @@ import PageIntro from "@/components/PageIntro";
 import { site } from "@/content/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "gallery" };
+export const metadata: Metadata = {
+  title: "gallery",
+  description:
+    "Artworks, photographs and design by Dharm Bharodiya.",
+  alternates: { canonical: "/gallery" },
+};
 
 export default function Gallery() {
   return (

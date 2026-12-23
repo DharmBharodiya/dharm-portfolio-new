@@ -17,7 +17,7 @@ const ICONS: Record<(typeof skills)[number]["icon"], string> = {
 
 export default function Toolbox() {
   return (
-    <section id="skills" className={`rv ${styles.toolbox}`}>
+    <section id="skills" className={`rv later ${styles.toolbox}`}>
       <SectionHead title="Toolbox">
         <span className="label">[04] what I reach for</span>
       </SectionHead>

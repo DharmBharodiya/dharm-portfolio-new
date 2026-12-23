@@ -8,7 +8,7 @@ export default function Notes() {
   const latest = getPosts().slice(0, 3);
 
   return (
-    <section className={`rv ${styles.notes}`}>
+    <section className={`rv later ${styles.notes}`}>
       <SectionHead title="Notes & writing">
         <Link href="/blog">
           <span className="u">All posts →</span>

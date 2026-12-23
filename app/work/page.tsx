@@ -5,7 +5,12 @@ import Experiments from "@/components/work/Experiments";
 import WorkList from "@/components/work/WorkList";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "work" };
+export const metadata: Metadata = {
+  title: "work",
+  description:
+    "Dharm Bharodiya's projects: software whose behaviour under real constraints can be explained and tested.",
+  alternates: { canonical: "/work" },
+};
 
 export default function Work() {
   return (

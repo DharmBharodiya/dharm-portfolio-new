@@ -8,7 +8,7 @@ const twoDigits = (n: number) => String(n).padStart(2, "0");
 
 export default function SelectedWork() {
   return (
-    <section id="work" className={`rv ${styles.work}`}>
+    <section id="work" className={`rv later ${styles.work}`}>
       <SectionHead
         title={
           <>

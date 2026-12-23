@@ -4,8 +4,10 @@ import EasterEggs from "@/components/EasterEggs";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import { introScript } from "@/lib/intro";
+import { siteUrl } from "@/lib/site-url";
 import { themeScript } from "@/lib/theme";
 import "./tokens.css";
+import "./symbols.css";
 import "./globals.css";
 
 const interTight = Inter_Tight({
@@ -17,7 +19,7 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
+  style: "italic",
 });
 
 const geistMono = Geist_Mono({
@@ -26,9 +28,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: "dharm®", template: "dharm® — %s" },
   description:
     "Dharm Bharodiya: software engineer (full-stack + applied AI) and visual artist.",
+  authors: [{ name: "Dharm Bharodiya" }],
+  openGraph: { type: "website", siteName: "dharm®", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

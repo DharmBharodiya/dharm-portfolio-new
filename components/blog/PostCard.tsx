@@ -13,6 +13,9 @@ type Props = {
 };
 
 export default function PostCard({ post, color, compact = false }: Props) {
+  // On Home the cards sit below a section heading; on Blog, right below the title
+  const Heading = compact ? "h3" : "h2";
+
   return (
     <article
       className={`${styles.card} ${compact ? `chip ${styles.compact}` : styles.hop}`}
@@ -22,12 +25,12 @@ export default function PostCard({ post, color, compact = false }: Props) {
         <time dateTime={post.date}>{formatDate(post.date, compact)}</time>
         <span>{post.minutes} min</span>
       </span>
-      <h3 className={styles.title}>
+      <Heading className={styles.title}>
         {/* Stretched over the whole card in CSS */}
         <Link href={`/blog/${post.slug}`} prefetch className={styles.link}>
           {post.title}
         </Link>
-      </h3>
+      </Heading>
       <p className={styles.summary}>{post.summary}</p>
       {!compact && (
         <ul className={styles.tags}>

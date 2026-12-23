@@ -46,9 +46,9 @@
   --flower-stem: #6FBF8E;
 
   /* fonts: set these to the next/font variables in layout.tsx */
-  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-inter-tight), "Symbols", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Symbols", Georgia, serif;
+  --font-mono: var(--font-geist-mono), "Symbols", ui-monospace, monospace;
 
   /* type scale (desktop → phone handled in media queries) */
   --text-label: 11px;     /* mono labels like [02] about */

@@ -23,7 +23,19 @@ export async function generateMetadata({
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const found = getPost((await params).slug);
   if (!found) return { title: "not found" };
-  return { title: found.post.title, description: found.post.summary };
+  const { slug, title, summary, date, tags } = found.post;
+  return {
+    title,
+    description: summary || undefined,
+    alternates: { canonical: `/blog/${slug}` },
+    openGraph: {
+      type: "article",
+      siteName: "dharm®",
+      locale: "en_US",
+      publishedTime: date,
+      tags,
+    },
+  };
 }
 
 /** Sets the last word in the serif accent and closes it with a full stop. */

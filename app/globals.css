@@ -145,6 +145,15 @@ a:hover > .u {
   }
 }
 
+/* Section far down a long page: the browser skips its layout until it comes
+   near the screen. The size is a stand-in until then. */
+.later {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 800px;
+  /* room for shadows and cards that hop past the edge */
+  overflow-clip-margin: 40px;
+}
+
 /* Theme switch: the new page opens as a circle (lib/theme-transition.ts) */
 ::view-transition-old(root),
 ::view-transition-new(root) {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Curtain from "@/components/Curtain";
 import About from "@/components/home/About";
 import Contact from "@/components/home/Contact";
@@ -11,6 +12,11 @@ import Toolbox from "@/components/home/Toolbox";
 import PixelGarden from "@/components/PixelGarden";
 import Sprout from "@/components/sprout/Sprout";
 import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: { absolute: "dharm® — software engineer & visual artist" },
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (

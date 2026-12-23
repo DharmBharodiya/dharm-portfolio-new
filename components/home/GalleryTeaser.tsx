@@ -11,7 +11,7 @@ export default function GalleryTeaser() {
   const pieces = PICKS.flatMap((id) => gallery.filter((art) => art.id === id));
 
   return (
-    <section className={`rv ${styles.teaser}`}>
+    <section className={`rv later ${styles.teaser}`}>
       <div className={styles.text}>
         <span className="label">[05] the gallery</span>
         <h2 className={styles.title}>

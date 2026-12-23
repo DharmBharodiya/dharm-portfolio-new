@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 import savedIndex from "@/content/sprout-index.json";
+import { createLimit } from "@/lib/limits";
 import {
   DIMENSIONS,
   embed,
@@ -7,11 +8,11 @@ import {
   streamAnswer,
   type Turn,
 } from "@/lib/sprout/gemini";
-import { checkLimits } from "@/lib/sprout/limits";
 import { buildInstructions, NO_ANSWER } from "@/lib/sprout/prompt";
 import { type SproutIndex, topChunks } from "@/lib/sprout/search";
 
 const index = savedIndex as SproutIndex;
+const checkLimits = createLimit({ name: "sprout", perHourEach: 20, perDayTotal: 400 });
 const TOP_K = 5;
 const MAX_TURNS = 7;
 const MAX_QUESTION = 500;
@@ -66,9 +67,7 @@ export async function POST(request: NextRequest) {
 
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(TIMEOUT)]);
   try {
-    // Vercel sets this header itself, so visitors can't fake it there
-    const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim();
-    const verdict = await checkLimits(ip || "unknown");
+    const verdict = await checkLimits(request.headers);
     if (!verdict.ok) {
       if (verdict.reason === "not-set-up") {
         console.error("Sprout is off: set the UPSTASH_REDIS_REST_* variables.");
