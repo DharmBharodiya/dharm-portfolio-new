@@ -11,7 +11,7 @@ type Limits = {
   name: string;
   perHourEach: number;
   /** Everyone together, so a crowd or a bot can't use up a quota */
-  perDayTotal: number;
+  perDayTotal?: number;
 };
 
 /**
@@ -30,11 +30,13 @@ export function createLimit({ name, perHourEach, perDayTotal }: Limits) {
         prefix: `${name}:visitor`,
         limiter: Ratelimit.slidingWindow(perHourEach, "1 h"),
       }),
-      site: new Ratelimit({
-        redis,
-        prefix: `${name}:site`,
-        limiter: Ratelimit.fixedWindow(perDayTotal, "1 d"),
-      }),
+      site: perDayTotal
+        ? new Ratelimit({
+            redis,
+            prefix: `${name}:site`,
+            limiter: Ratelimit.fixedWindow(perDayTotal, "1 d"),
+          })
+        : null,
     };
   }
 
@@ -52,7 +54,8 @@ export function createLimit({ name, perHourEach, perDayTotal }: Limits) {
     // Vercel sets this header itself, so visitors can't fake it there
     const ip = headers.get("x-forwarded-for")?.split(",")[0].trim() || "unknown";
     for (const reason of ["visitor", "site"] as const) {
-      const result = await limiters[reason].limit(reason === "site" ? "all" : ip);
+      const result = await limiters[reason]?.limit(reason === "site" ? "all" : ip);
+      if (!result) continue;
       // By default a slow Redis lets everyone through; better to pause
       if (result.reason === "timeout") throw new Error("Upstash timed out");
       if (!result.success) {

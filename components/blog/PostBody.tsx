@@ -19,6 +19,14 @@ const leadAndArt = () => (tree: Root) => {
   });
 };
 
+/** Photos from /write carry their size in the name: "sunset-1600x1200.jpg" */
+function sizeOf(src: string) {
+  const [, width, height] = /-(\d+)x(\d+)\.\w+$/.exec(src) ?? [];
+  return width && height
+    ? { width: Number(width), height: Number(height) }
+    : { width: 1400, height: 933 };
+}
+
 const components: Components = {
   // The post title is the page's only h1
   h1: ({ children }) => <h2>{children}</h2>,
@@ -39,28 +47,48 @@ const components: Components = {
       </a>
     );
   },
-  // Markdown has no sizes: these only reserve space until the image loads
-  img: ({ src, alt }) =>
-    typeof src === "string" && src ? (
-      <Image
-        src={src}
-        alt={alt ?? ""}
-        width={1400}
-        height={933}
-        sizes="(max-width: 764px) 100vw, 700px"
-        unoptimized={!src.startsWith("/")}
-      />
-    ) : null,
+  img: ({ src, alt }) => <PostImage src={src} alt={alt} />,
+};
+
+type ImageProps = { src?: unknown; alt?: string; from?: string };
+
+/** The size only reserves space until the image loads. */
+function PostImage({ src, alt, from }: ImageProps) {
+  if (typeof src !== "string" || !src) return null;
+  return (
+    <Image
+      src={from ?? src}
+      alt={alt ?? ""}
+      {...sizeOf(src)}
+      sizes="(max-width: 764px) 100vw, 700px"
+      unoptimized={from !== undefined || !src.startsWith("/")}
+    />
+  );
+}
+
+type Props = {
+  markdown: string;
+  /** Where to load an image from instead, for photos that aren't live yet */
+  imageFrom?: (src: string) => string | undefined;
 };
 
 /** Renders markdown to React elements. Raw HTML in a post is never injected. */
-export default function PostBody({ markdown }: { markdown: string }) {
+export default function PostBody({ markdown, imageFrom }: Props) {
   return (
     <div className={styles.body}>
       <Markdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[leadAndArt]}
-        components={components}
+        components={
+          imageFrom
+            ? {
+                ...components,
+                img: ({ src, alt }) => (
+                  <PostImage src={src} alt={alt} from={imageFrom(String(src))} />
+                ),
+              }
+            : components
+        }
       >
         {markdown}
       </Markdown>

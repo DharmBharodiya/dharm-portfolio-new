@@ -1,0 +1,236 @@
+.main {
+  width: 100%;
+  max-width: 764px;
+  margin: 0 auto;
+  padding: 24px var(--page-x) 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.address {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.restored {
+  margin: 8px 0 0;
+  padding: 4px 16px;
+  border-radius: 12px;
+  background: var(--butter);
+  color: var(--ink-on-pastel);
+  font-size: 13.5px;
+}
+
+.restored button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.restored button:focus-visible {
+  outline-color: var(--ink-on-pastel);
+}
+
+.form {
+  margin-top: 12px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--mute);
+}
+
+/* 16px or more: iOS zooms the page when a focused field is smaller */
+.fields input,
+.fields textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fg);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.fields textarea {
+  resize: vertical;
+}
+
+.fields ::placeholder {
+  color: var(--mute);
+  opacity: 1;
+}
+
+.fields .title {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.photo {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--lilac);
+  color: var(--ink-on-pastel);
+  font-size: 13.5px;
+}
+
+.fields .content {
+  min-height: 46svh;
+  /* grows with the text where supported, so only the page scrolls */
+  field-sizing: content;
+}
+
+.main [hidden] {
+  display: none;
+}
+
+.preview {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-height: 46svh;
+  padding-top: 10px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.preview h1 {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-tight);
+  overflow-wrap: anywhere;
+}
+
+/* Always in reach of a thumb */
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 12px;
+  margin: 16px calc(-1 * var(--page-x)) 0;
+  padding: 10px var(--page-x) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.status {
+  flex-basis: 100%;
+  font-size: 14px;
+}
+
+.status:not(:empty) {
+  padding: 4px 0 10px;
+}
+
+.status a {
+  display: inline-block;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.draft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-right: 12px;
+}
+
+.draft input {
+  appearance: none;
+  position: relative;
+  width: 46px;
+  height: 28px;
+  margin: 0;
+  border: 1px solid var(--mute);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  transition: background 0.2s;
+}
+
+.draft input::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--mute);
+  transition: transform 0.25s var(--ease-spring);
+}
+
+.draft input:checked {
+  background: var(--butter);
+}
+
+.draft input:checked::after {
+  background: var(--ink-on-pastel);
+  transform: translateX(18px);
+}
+
+.publish {
+  min-height: 48px;
+  padding: 0 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.publish[aria-disabled="true"] {
+  opacity: 0.6;
+}

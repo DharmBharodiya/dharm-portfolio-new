@@ -17,6 +17,12 @@ The site runs without keys: Sprout rests, and the contact form offers the visito
 
 Everything comes from `content/`: `site.ts`, `projects.ts`, `gallery.ts`, `blog/*.md`, and `sprout/*.md` for extra things Sprout should know. Run `npm run sprout` after a change (`npm run build` does it too).
 
+## Write from a phone
+
+Sign in at `/write/sign-in` (nothing links to it; everyone but Dharm gets a 404 from `/write`). Publishing commits `content/blog/<slug>.md` to `main`, and Vercel rebuilds the site. Photo commits skip the build (`vercel.json`), because the post's commit follows.
+
+The OAuth app's callback URL is `https://<site>/api/auth/callback/github`. Add the new one when the domain changes.
+
 ## Deploy on Vercel
 
 1. Import the GitHub repo at https://vercel.com/new. The default settings work.
@@ -27,6 +33,8 @@ Everything comes from `content/`: `site.ts`, `projects.ts`, `gallery.ts`, `blog/
    | `GEMINI_API_KEY` | Sprout |
    | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Rate limits. Sprout and the contact form stay off without them |
    | `RESEND_API_KEY` | Contact form |
+   | `AUTH_SECRET`, `AUTH_GITHUB_ID`, `AUTH_GITHUB_SECRET` | Signing in to `/write` |
+   | `GITHUB_TOKEN` | Publishing from `/write` |
    | `CONTACT_FROM` | Optional: a sender on a domain verified in Resend |
    | `SITE_URL` | Optional: the site's address, e.g. `https://www.example.com` |
 
