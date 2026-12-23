@@ -1,0 +1,21 @@
+.area {
+  position: relative;
+}
+
+.preview {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  border-radius: 12px;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    transform 0.45s var(--ease-out);
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .preview {
+    display: none;
+  }
+}

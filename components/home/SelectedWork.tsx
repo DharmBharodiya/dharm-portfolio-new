@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HoverPreview from "@/components/HoverPreview";
 import SectionHead from "@/components/SectionHead";
 import { projects } from "@/content/projects";
 import styles from "./SelectedWork.module.css";
@@ -20,11 +21,16 @@ export default function SelectedWork() {
           <span className="u">All work →</span>
         </Link>
       </SectionHead>
-      <div className={styles.list}>
+      <HoverPreview
+        className={styles.list}
+        crops={projects.map((project) => project.crop)}
+        anchor="center"
+      >
         {projects.map((project, i) => (
           <Link
             key={project.name}
             href="/work"
+            data-preview={i}
             className={`row ${styles.project}`}
           >
             <span className="label">{twoDigits(i + 1)}</span>
@@ -35,7 +41,7 @@ export default function SelectedWork() {
             </span>
           </Link>
         ))}
-      </div>
+      </HoverPreview>
     </section>
   );
 }

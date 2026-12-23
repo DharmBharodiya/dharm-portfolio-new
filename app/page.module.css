@@ -13,6 +13,7 @@
 }
 
 .headline {
+  --wait: 0.7s;
   margin: 0;
   max-width: 1240px;
   font-size: var(--text-h2);
@@ -21,22 +22,44 @@
   letter-spacing: var(--tracking-tight);
 }
 
+.headline :global(.ln) > span {
+  animation-delay: var(--wait);
+}
+
 .headline em {
   font-family: var(--font-serif);
   font-weight: 400;
 }
 
 .headline :global(.ln):nth-child(2) > span {
-  animation-delay: 0.78s;
+  animation-delay: calc(var(--wait) + 0.08s);
 }
 
 .headline :global(.ln):nth-child(3) > span {
-  animation-delay: 0.86s;
+  animation-delay: calc(var(--wait) + 0.16s);
 }
 
 .headline :global(.ln):nth-child(4) > span {
-  animation-delay: 0.94s;
+  animation-delay: calc(var(--wait) + 0.24s);
   color: var(--mute);
+}
+
+/* While the intro counts, the headline waits below its lines; as it fades,
+   the lines slide up. */
+:global(html[data-intro="wait"]) .headline :global(.ln) > span,
+:global(html[data-intro="play"]) .headline :global(.ln) > span {
+  animation: none;
+  transform: translateY(105%);
+}
+
+:global(html[data-intro="reveal"]) .headline,
+:global(html[data-intro="done"]) .headline {
+  --wait: 0.3s;
+}
+
+/* The intro takes the curtain's place */
+:global(html[data-intro]) .curtain {
+  display: none;
 }
 
 .pill {
@@ -58,25 +81,10 @@
 }
 
 .garden {
-  position: relative;
   height: 360px;
   margin: 32px var(--page-x) 0;
   border-radius: 18px;
   border: 1px solid var(--line);
-  background-position: 50% 100%;
-}
-
-.caption {
-  position: absolute;
-  right: 16px;
-  bottom: 14px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--glass);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  font-family: var(--font-mono);
-  font-size: var(--text-label);
 }
 
 @media (max-width: 600px) {

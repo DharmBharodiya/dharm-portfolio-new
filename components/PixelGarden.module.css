@@ -1,0 +1,87 @@
+.garden {
+  position: relative;
+  overflow: hidden;
+  background-position: 50% 100%;
+}
+
+.soil {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: crosshair;
+  /* quick taps plant flowers instead of zooming */
+  touch-action: manipulation;
+}
+
+.soil:focus-visible {
+  outline-offset: -5px;
+}
+
+.flower {
+  position: absolute;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.flower svg {
+  display: block;
+  transform-origin: 50% 100%;
+  animation: sway 3s 0.7s ease-in-out infinite;
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleY(0);
+  }
+  70% {
+    transform: scaleY(1.12);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes sway {
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+.caption {
+  position: absolute;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  pointer-events: none;
+}
+
+.hero {
+  left: 16px;
+  bottom: 14px;
+}
+
+.footer {
+  left: var(--page-x);
+  top: 20px;
+}
+
+.credit {
+  right: 16px;
+  bottom: 14px;
+}
+
+/* No room for both captions on one line */
+@media (max-width: 600px) {
+  .credit {
+    top: 14px;
+    bottom: auto;
+  }
+}

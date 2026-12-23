@@ -36,6 +36,25 @@
   transform: scale(0.985);
 }
 
+.open {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+/* On the tile, because its rounded corners would cut the button's ring off */
+.open:focus-visible {
+  outline: none;
+}
+
+.tile:has(.open:focus-visible) {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
 .tile img {
   display: block;
   width: 100%;
@@ -79,7 +98,8 @@
       transform 0.35s var(--ease-out);
   }
 
-  .tile:hover .caption {
+  .tile:hover .caption,
+  .tile:has(.open:focus-visible) .caption {
     opacity: 1;
     transform: none;
   }

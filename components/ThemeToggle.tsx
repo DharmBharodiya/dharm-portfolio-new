@@ -1,7 +1,8 @@
 "use client";
 
 import { useLayoutEffect } from "react";
-import { applyTheme, getSavedTheme, toggleTheme } from "@/lib/theme";
+import { applyTheme, getSavedTheme } from "@/lib/theme";
+import { toggleThemeFrom } from "@/lib/theme-transition";
 import styles from "./ThemeToggle.module.css";
 
 const MOON =
@@ -41,7 +42,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       className={styles.toggle}
-      onClick={toggleTheme}
+      onClick={(event) => toggleThemeFrom(event.currentTarget)}
       aria-label="Switch light or dark mode"
     >
       <Face className={styles.dark} glyph={MOON} label="dark" />

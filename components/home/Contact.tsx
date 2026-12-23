@@ -2,10 +2,11 @@ import { site, socials } from "@/content/site";
 import { pastel } from "@/lib/pastels";
 import styles from "./Contact.module.css";
 import ContactForm from "./ContactForm";
+import KissCursor from "./KissCursor";
 
 export default function Contact() {
   return (
-    <section id="contact" className={`rv ${styles.contact}`}>
+    <KissCursor id="contact" className={`rv ${styles.contact}`}>
       <div className={styles.text}>
         <span className="label">[06] contact</span>
         <h2 className={styles.title}>
@@ -30,6 +31,6 @@ export default function Contact() {
         </div>
       </div>
       <ContactForm />
-    </section>
+    </KissCursor>
   );
 }

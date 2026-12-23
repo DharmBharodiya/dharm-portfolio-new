@@ -3,10 +3,12 @@ import About from "@/components/home/About";
 import Contact from "@/components/home/Contact";
 import Education from "@/components/home/Education";
 import GalleryTeaser from "@/components/home/GalleryTeaser";
+import Loader from "@/components/home/Loader";
 import Marquee from "@/components/home/Marquee";
 import Notes from "@/components/home/Notes";
 import SelectedWork from "@/components/home/SelectedWork";
 import Toolbox from "@/components/home/Toolbox";
+import PixelGarden from "@/components/PixelGarden";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -45,9 +47,11 @@ export default function Home() {
           </h1>
         </section>
         <Marquee />
-        <div className={`art ${styles.garden}`}>
-          <span className={styles.caption}>dithered by hand, in code</span>
-        </div>
+        <section aria-label="Garden">
+          <PixelGarden variant="hero" className={styles.garden} blooms>
+            dithered by hand, in code
+          </PixelGarden>
+        </section>
         <About />
         <Education />
         <Toolbox />
@@ -56,7 +60,10 @@ export default function Home() {
         <Notes />
         <Contact />
       </main>
-      <Curtain label="Home" />
+      <div className={styles.curtain}>
+        <Curtain label="Home" />
+      </div>
+      <Loader />
     </>
   );
 }

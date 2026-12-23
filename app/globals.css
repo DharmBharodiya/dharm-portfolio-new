@@ -145,6 +145,35 @@ a:hover > .u {
   }
 }
 
+/* Theme switch: the new page opens as a circle (lib/theme-transition.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.dither-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  image-rendering: pixelated;
+  view-transition-name: dither;
+}
+
+::view-transition-group(dither),
+::view-transition-new(dither) {
+  animation: none;
+}
+
+/* Nothing behind an open dialog scrolls */
+html:has(dialog[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

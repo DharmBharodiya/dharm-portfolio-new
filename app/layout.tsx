@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
+import EasterEggs from "@/components/EasterEggs";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import { introScript } from "@/lib/intro";
 import { themeScript } from "@/lib/theme";
 import "./tokens.css";
 import "./globals.css";
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // The inline script may change data-theme before React hydrates.
+    // The inline scripts may change <html> attributes before React hydrates.
     <html
       lang="en"
       data-theme="dark"
@@ -40,11 +42,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
       </head>
       <body>
         <Header />
         {children}
         <Footer />
+        <EasterEggs />
       </body>
     </html>
   );

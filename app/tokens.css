@@ -97,3 +97,23 @@
 @media (max-width: 900px) {
   :root { --header-h: 93px; }
 }
+
+:root {
+  /* pixel flowers: petal and centre, the same in both themes */
+  --flower-pink: #F7B2C8;
+  --flower-pink-core: #E77FA3;
+  --flower-lilac: #B9AEF2;
+  --flower-lilac-core: #8E7FE0;
+  --flower-peach: #FFC7AE;
+  --flower-peach-core: #F59A75;
+  --flower-sky: #9CC7F0;
+  --flower-sky-core: #6FA5DE;
+  --flower-butter: #FFF1B8;
+  --flower-butter-core: #F2C94C;
+
+  /* gallery viewer: always dark, so the art stands out in both themes */
+  --scrim: rgba(20, 19, 26, 0.88);
+  --on-scrim: #FBF8F3;
+  --on-scrim-button: rgba(251, 248, 243, 0.14);
+  --shadow: rgba(0, 0, 0, 0.35);
+}

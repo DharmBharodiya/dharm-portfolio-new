@@ -7,6 +7,8 @@ export type Project = {
   tag: ProjectTag;
   stack: string[];
   notes: string[];
+  /** Part of the dither art shown on hover, as a CSS background-position */
+  crop: string;
   /** Leave out until there is something public to link to */
   link?: { href: string; label: string };
 };
@@ -14,6 +16,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Nextin",
+    crop: "80% 60%",
     what: "High-concurrency launch & waiting-room platform",
     metric: "0 oversold · 1,000 offers < 8 s",
     tag: "systems",
@@ -35,6 +38,7 @@ export const projects: Project[] = [
   },
   {
     name: "Archive",
+    crop: "10% 40%",
     what: "AI-powered second brain",
     metric: "Gemini, grounded in your notes",
     tag: "ai",
@@ -57,6 +61,7 @@ export const projects: Project[] = [
   },
   {
     name: "Text moderation",
+    crop: "65% 100%",
     what: "Context-aware NLP moderation engine",
     metric: "73.97% F1 · 3.46 ms p95",
     tag: "ai",
@@ -69,6 +74,7 @@ export const projects: Project[] = [
   },
   {
     name: "20 Questions",
+    crop: "95% 20%",
     what: "How good are LLMs at 20 Questions?",
     metric: "256 games · 16 model pairings",
     tag: "ai",

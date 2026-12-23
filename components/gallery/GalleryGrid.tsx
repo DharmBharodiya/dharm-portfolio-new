@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FilterTabs from "@/components/FilterTabs";
 import { type Category, gallery } from "@/content/gallery";
 import { pastel } from "@/lib/pastels";
 import styles from "./GalleryGrid.module.css";
+import Viewer from "./Viewer";
 
 type Filter = "all" | Category;
 
@@ -25,6 +26,12 @@ export default function GalleryGrid() {
     (art) => filter === "all" || art.category === filter,
   );
 
+  /** Position of the piece in the viewer, or null when it is closed */
+  const [viewing, setViewing] = useState<number | null>(null);
+
+  // Next keeps a page's state when you leave it; don't come back to an open viewer
+  useEffect(() => () => setViewing(null), []);
+
   return (
     <div>
       <div className={styles.bar}>
@@ -37,16 +44,23 @@ export default function GalleryGrid() {
         <span className={`label ${styles.hint}`}>hover for details</span>
       </div>
       <section aria-label="Gallery" className={styles.columns}>
-        {pieces.map((art) => (
+        {pieces.map((art, i) => (
           <figure key={art.id} className={styles.tile}>
-            <Image
-              src={art.src}
-              alt={art.alt}
-              width={art.width}
-              height={art.height}
-              sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 25vw"
-              loading="eager"
-            />
+            <button
+              type="button"
+              className={styles.open}
+              aria-label={`View ${art.title}. ${art.alt}`}
+              onClick={() => setViewing(i)}
+            >
+              <Image
+                src={art.src}
+                alt={art.alt}
+                width={art.width}
+                height={art.height}
+                sizes="(max-width: 600px) 50vw, (max-width: 1100px) 33vw, 25vw"
+                loading="eager"
+              />
+            </button>
             <figcaption className={styles.caption}>
               <span className={styles.title}>{art.title}</span>
               <span className={styles.medium}>
@@ -56,6 +70,15 @@ export default function GalleryGrid() {
           </figure>
         ))}
       </section>
+      {viewing !== null && (
+        <Viewer
+          art={pieces[viewing]}
+          onStep={(by) =>
+            setViewing((viewing + by + pieces.length) % pieces.length)
+          }
+          onClose={() => setViewing(null)}
+        />
+      )}
     </div>
   );
 }

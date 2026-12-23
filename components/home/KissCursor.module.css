@@ -1,0 +1,29 @@
+.area {
+  position: relative;
+}
+
+.kiss {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  font-size: 34px;
+  pointer-events: none;
+  transition:
+    transform 0.35s var(--ease-spring),
+    opacity 0.3s;
+  animation: wiggle 0.9s ease-in-out infinite;
+}
+
+/* "rotate" on its own, so it adds to the transform that follows the mouse */
+@keyframes wiggle {
+  50% {
+    rotate: -12deg;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .kiss {
+    display: none;
+  }
+}

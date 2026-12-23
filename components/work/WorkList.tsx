@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import FilterTabs from "@/components/FilterTabs";
+import HoverPreview from "@/components/HoverPreview";
 import PageIntro from "@/components/PageIntro";
 import { type ProjectTag, projects } from "@/content/projects";
 import { pastel } from "@/lib/pastels";
@@ -52,7 +53,11 @@ export default function WorkList() {
           value={tab}
           onChange={pickTab}
         />
-        <div className={styles.list}>
+        <HoverPreview
+          className={styles.list}
+          crops={list.map((project) => project.crop)}
+          anchor="side"
+        >
           {list.map((project, i) => {
             const isOpen = open === i;
             const notesId = `notes-${i}`;
@@ -61,6 +66,7 @@ export default function WorkList() {
                 <h2 className={styles.heading}>
                   <button
                     type="button"
+                    data-preview={i}
                     className={`row ${styles.toggle}`}
                     aria-expanded={isOpen}
                     aria-controls={notesId}
@@ -100,7 +106,7 @@ export default function WorkList() {
               </article>
             );
           })}
-        </div>
+        </HoverPreview>
       </div>
     </>
   );

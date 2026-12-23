@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { emit } from "@/lib/events";
 import Clock from "./Clock";
 import styles from "./Header.module.css";
 import ThemeToggle from "./ThemeToggle";
@@ -25,6 +26,12 @@ export default function Header() {
   const pathname = usePathname();
   const [spins, setSpins] = useState(0);
 
+  function spinMark() {
+    const next = spins + 1;
+    setSpins(next);
+    if (next % 5 === 0) emit("dharm:bloom");
+  }
+
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
@@ -36,7 +43,7 @@ export default function Header() {
             type="button"
             className={styles.mark}
             aria-label="Registered mark"
-            onClick={() => setSpins((n) => n + 1)}
+            onClick={spinMark}
             style={{ transform: `rotate(${spins * 72}deg)` }}
           >
             ®

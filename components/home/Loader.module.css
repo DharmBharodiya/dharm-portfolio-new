@@ -1,0 +1,81 @@
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+:global(html[data-intro="wait"]) .loader,
+:global(html[data-intro="play"]) .loader,
+:global(html[data-intro="reveal"]) .loader {
+  display: flex;
+}
+
+.frame {
+  width: 220px;
+  height: 280px;
+  border-radius: 10px;
+  transition: transform 1s var(--ease-curtain);
+}
+
+.leaving {
+  opacity: 0;
+}
+
+.leaving .frame {
+  transform: scale(6);
+}
+
+.top,
+.bottom {
+  position: absolute;
+  left: var(--page-x);
+  top: 28px;
+}
+
+.bottom {
+  top: auto;
+  bottom: 28px;
+}
+
+.counter {
+  position: absolute;
+  right: var(--page-x);
+  bottom: 16px;
+  display: flex;
+  height: 1em;
+  overflow: hidden;
+  font-size: 120px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.35s var(--ease-out);
+}
+
+@media (max-width: 900px) {
+  .counter {
+    font-size: 72px;
+  }
+}
+
+@media (max-width: 600px) {
+  .counter {
+    font-size: 48px;
+  }
+
+  /* leaves the corner to the counter */
+  .bottom {
+    max-width: 55%;
+  }
+}

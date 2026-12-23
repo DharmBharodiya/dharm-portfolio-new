@@ -4,7 +4,6 @@
 
 .art {
   height: 220px;
-  background-position: 50% 100%;
 }
 
 .tall {
@@ -44,6 +43,26 @@
   content: "";
   position: absolute;
   inset: -14px -8px;
+}
+
+.replay {
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.toTop {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .replay {
+    display: none;
+  }
+
+  .toTop {
+    display: inline;
+  }
 }
 
 @media (max-width: 600px) {
