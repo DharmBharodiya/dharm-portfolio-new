@@ -9,6 +9,7 @@ import Notes from "@/components/home/Notes";
 import SelectedWork from "@/components/home/SelectedWork";
 import Toolbox from "@/components/home/Toolbox";
 import PixelGarden from "@/components/PixelGarden";
+import Sprout from "@/components/sprout/Sprout";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -59,6 +60,7 @@ export default function Home() {
         <GalleryTeaser />
         <Notes />
         <Contact />
+        <Sprout />
       </main>
       <div className={styles.curtain}>
         <Curtain label="Home" />

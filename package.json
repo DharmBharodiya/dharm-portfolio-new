@@ -4,11 +4,15 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "sprout": "tsx --env-file-if-exists=.env.local scripts/sprout-index.ts",
+    "build": "tsx --env-file-if-exists=.env.local scripts/sprout-index.ts --soft && next build",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
     "gray-matter": "^4.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
@@ -23,6 +27,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }

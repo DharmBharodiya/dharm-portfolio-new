@@ -117,3 +117,11 @@
   --on-scrim-button: rgba(251, 248, 243, 0.14);
   --shadow: rgba(0, 0, 0, 0.35);
 }
+
+:root {
+  /* Sprout */
+  --sprout-green: #4FA772;
+  --sprout-green-deep: #2F7F50;
+  --sprout-badge: #FBF8F3;
+  --shadow-soft: rgba(31, 29, 26, 0.2);
+}
