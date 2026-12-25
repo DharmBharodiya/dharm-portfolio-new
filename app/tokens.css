@@ -16,6 +16,10 @@
   --butter: #F2E3A4;
   --pink: #EDB9CC;
 
+  /* strip under the footer garden */
+  --meadow: #172726;
+  --on-meadow: #9CB8A9;
+
   --art: url("/art/pastel-night.png");
   color-scheme: dark;
 }
@@ -34,6 +38,9 @@
   --sky: #CFE6FF;
   --butter: #FFF1B8;
   --pink: #FFD3E2;
+
+  --meadow: #357A59; /* design: #418F69, only 3.5:1 with its text */
+  --on-meadow: #E6F6EC;
 
   --art: url("/art/pastel-day.png");
   color-scheme: light;

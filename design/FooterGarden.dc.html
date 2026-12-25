@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dharm® — garden footer</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-group(dither),::view-transition-new(dither){animation:none}::view-transition-old(dither){display:none}
+.pd,.pn{image-rendering:pixelated;background-size:cover}
+.pd{background-image:url(/_blob/1449bf8b64e38aff472e93138b3606ef)}.pn{background-image:url(/_blob/6068a4c1f1be66afb629e385c616770f)}
+.u{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s}.u:hover{background-size:100% 1px}
+.curtain{animation:lift .9s .15s cubic-bezier(.7,0,.2,1) forwards}@keyframes lift{to{transform:translateY(-100%)}}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}.ln>span{display:block;animation:up 1s .7s cubic-bezier(.2,.8,.2,1) both}
+.rv{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}@supports (animation-timeline: view()){.rv{animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.gimg{image-rendering:pixelated}
+.gdn{--k:1}@media (max-width:900px){.gdn{--k:.8}}@media (max-width:600px){.gdn{--k:.6}}
+.critter>span>span{scale:var(--k)}.cloud svg{scale:var(--k)}.moon{scale:var(--k);transform-origin:100% 0}
+.sproutbtn svg{width:calc(50px*var(--k));height:calc(60px*var(--k))}
+.fly{width:calc(5px*var(--k))!important;height:calc(5px*var(--k))!important}
+.glabel{font-size:calc(13px*var(--k) + 2px)}
+@media (max-width:600px){.gimg{width:170%!important;left:-35%!important}}
+.soc{display:inline-flex;align-items:center;min-height:32px;padding:0 6px;border-radius:999px;transition:background .2s}.soc:hover{background:rgba(255,255,255,.14)}
+@media (max-width:760px){.fstrip{grid-template-columns:minmax(0,1fr)!important;justify-items:center;text-align:center;gap:10px!important;padding:18px!important}.fstrip .fl,.fstrip .fr{justify-self:center!important}.fstrip .fs{order:-1;flex-wrap:wrap;justify-content:center}}
+@keyframes drift{from{left:-12%}to{left:108%}}.cloud{position:absolute;animation:drift linear infinite}
+@keyframes beeA{0%{left:8%;top:50%}25%{left:28%;top:38%}50%{left:52%;top:56%}75%{left:74%;top:42%}100%{left:90%;top:54%}}
+@keyframes beeB{0%{left:86%;top:62%}30%{left:64%;top:48%}60%{left:40%;top:66%}100%{left:14%;top:52%}}
+@keyframes flyA{0%{left:20%;top:62%}20%{left:30%;top:44%}45%{left:46%;top:58%}70%{left:38%;top:40%}100%{left:60%;top:52%}}
+@keyframes flyB{0%{left:70%;top:58%}35%{left:82%;top:40%}65%{left:62%;top:46%}100%{left:76%;top:64%}}
+@keyframes flyC{0%{left:46%;top:70%}40%{left:58%;top:60%}70%{left:50%;top:48%}100%{left:34%;top:62%}}
+@keyframes face{0%,49.9%{transform:scaleX(1)}50%,100%{transform:scaleX(-1)}}
+@keyframes bob{50%{translate:0 -6px}}
+@keyframes buzz{50%{opacity:.35}}.wing{animation:buzz .12s steps(1) infinite}
+@keyframes flapk{50%{transform:scaleX(.35)}}.flap{animation:flapk .35s steps(2) infinite}
+.critter{position:absolute;pointer-events:none;animation-timing-function:ease-in-out;animation-iteration-count:infinite;animation-direction:alternate}
+.critter>span{display:block;animation:bob 1.6s ease-in-out infinite}
+.critter>span>span{display:block}
+@keyframes grow{0%{transform:scaleY(0)}70%{transform:scaleY(1.12)}100%{transform:scaleY(1)}}.flw{transform-origin:50% 100%;animation:grow .7s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes sway{50%{transform:rotate(3deg)}}.flw svg{transform-origin:50% 100%;animation:sway 3s .7s ease-in-out infinite}
+@keyframes ff{0%{translate:0 0}50%{translate:12px -14px}100%{translate:-8px 6px}}@keyframes glow{0%,100%{opacity:.15}50%{opacity:1}}
+.fly{position:absolute;width:5px;height:5px;background:#F2E3A4;box-shadow:0 0 10px 3px rgba(242,227,164,.55);animation:ff 6s ease-in-out infinite alternate,glow 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.25}}.star{position:absolute;width:3px;height:3px;background:#F1EEF6;animation:tw 3s ease-in-out infinite;pointer-events:none}
+@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-22px)}}.hop{animation:hop .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes idle{50%{transform:translateY(-3px)}}.idle{animation:idle 2.2s ease-in-out infinite}
+.sprout:hover .tip{opacity:1!important;transform:translate(-50%,0)!important}
+</style>
+</helmet>
+<div style="position: relative; min-height: 820px; background: {{ t.bg }}; color: {{ t.fg }}; font-family: 'Inter Tight', sans-serif; font-size: 15px; line-height: 1.5">
+<canvas id="dither-cv" aria-hidden="true" style="position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 300; pointer-events: none; image-rendering: pixelated; view-transition-name: dither"></canvas>
+
+<section style="padding: 72px 32px 0">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 14px; border-bottom: 1px solid {{ t.line }}">
+<span style="font-family: 'Geist Mono', monospace; font-size: 11px; color: {{ t.mute }}">[07] the garden · footer concept</span>
+<button onClick="{{ toggleTheme }}" aria-label="Switch light or dark mode" style="display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid {{ t.line }}; background: {{ t.card }}; font-family: 'Geist Mono', monospace; font-size: 11px"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{ t.butter }}; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 7 7" shape-rendering="crispEdges"><path d="{{ t.glyph }}" fill="#1F1D1A"/></svg></span>{{ t.label }}</button>
+</div>
+</section>
+<footer style="margin-top: 40px">
+<div class="gdn" style="position: relative; width: 100%; aspect-ratio: 480 / 190; min-height: 230px; overflow: hidden">
+<sc-if value="{{ isDay }}" hint-placeholder-val="{{ false }}">
+<div class="cloud" style="top: 6%; animation-duration: 90s; animation-delay: -20s"><svg width="120" height="48" viewBox="0 0 20 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h5v1H6zM4 2h9v1H4zM3 3h13v1H3zM1 4h18v2H1zM2 6h16v1H2z" fill="#FFFFFF"/><path d="M2 6h16v1H2zM1 5h18v1H1z" fill="#E6DEFF"/></svg></div>
+<div class="cloud" style="top: 16%; animation-duration: 130s; animation-delay: -80s; opacity: .8; transform: scale(.7)"><svg width="120" height="48" viewBox="0 0 20 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M6 1h5v1H6zM4 2h9v1H4zM3 3h13v1H3zM1 4h18v2H1zM2 6h16v1H2z" fill="#FFFFFF"/><path d="M2 6h16v1H2zM1 5h18v1H1z" fill="#E6DEFF"/></svg></div>
+</sc-if>
+<sc-if value="{{ isNight }}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" width="54" height="54" viewBox="0 0 9 9" shape-rendering="crispEdges" class="moon" style="position: absolute; right: 12%; top: 6%"><path d="M3 0h3v1H3zM1 1h7v1H1zM0 2h9v5H0zM1 7h7v1H1zM3 8h3v1H3z" fill="#F2E3A4"/><path d="M5 2h2v1H5zM2 5h1v1H2z" fill="#E3D38C"/></svg>
+<sc-for list="{{ stars }}" as="s" hint-placeholder-count="14"><span class="star" style="left: {{ s.x }}%; top: {{ s.y }}%; animation-delay: -{{ s.d }}s"></span></sc-for>
+</sc-if>
+<p class="glabel" style="position: absolute; left: 0; right: 0; top: 14%; margin: 0; padding: 0 16px; text-align: center; font-family: 'Geist Mono', monospace; color: {{ t.mute }}; pointer-events: none; z-index: 2">{{ label }}</p>
+<sc-if value="{{ isDay }}" hint-placeholder-val="{{ false }}"><img class="gimg" src="/_blob/a9c0e80ae1767c3a98cc2576d7dc0002" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: auto"></sc-if>
+<sc-if value="{{ isNight }}" hint-placeholder-val="{{ true }}"><img class="gimg" src="/_blob/fe8c2b7c7c80cbbac06331f3eab1cfa4" alt="" style="position: absolute; left: 0; bottom: 0; width: 100%; height: auto"></sc-if>
+<button onClick="{{ plant }}" aria-label="Plant a pixel flower" style="position: absolute; inset: 0; border: 0; background: transparent; cursor: crosshair; z-index: 3"></button>
+<sc-for list="{{ flowers }}" as="f" hint-placeholder-count="0">
+<span class="flw" aria-hidden="true" style="position: absolute; left: {{ f.x }}%; top: {{ f.y }}%; width: {{ f.w }}px; height: {{ f.h }}px; margin: -{{ f.h }}px 0 0 -{{ f.hw }}px; pointer-events: none; z-index: 4"><svg width="{{ f.w }}" height="{{ f.h }}" viewBox="0 0 9 16" shape-rendering="crispEdges"><path d="M4 8h1v8H4zM2 11h2v1H2zM5 13h2v1H5z" fill="#4FA772"/><path d="{{ f.petal }}" fill="{{ f.c }}"/><path d="{{ f.core }}" fill="{{ f.c2 }}"/></svg></span>
+</sc-for>
+<div style="position: absolute; inset: 0; z-index: 5; pointer-events: none">
+<div class="critter" aria-hidden="true" style="display: {{ dayShow }}; animation-name: beeA; animation-duration: 14s; animation-delay: -2s"><span><span style="animation: face 28s steps(1) infinite; animation-delay: -2s"><svg width="27" height="21" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><g class="wing"><path d="M2 0h2v2H2zM5 0h2v2H5z" fill="#FFFFFF" opacity=".85"/></g><path d="M1 2h7v4H1z" fill="#F2C94C"/><path d="M3 2h1v4H3zM5 2h1v4H5z" fill="#2B2620"/><path d="M8 3h1v2H8z" fill="#2B2620"/><path d="M7 3h1v1H7z" fill="#2B2620"/><path d="M0 3h1v2H0z" fill="#E0B23A"/></svg></span></span></div><div class="critter" aria-hidden="true" style="display: {{ dayShow }}; animation-name: beeB; animation-duration: 19s; animation-delay: -7s"><span><span style="animation: face 38s steps(1) infinite; animation-delay: -7s"><svg width="27" height="21" viewBox="0 0 9 7" shape-rendering="crispEdges" aria-hidden="true"><g class="wing"><path d="M2 0h2v2H2zM5 0h2v2H5z" fill="#FFFFFF" opacity=".85"/></g><path d="M1 2h7v4H1z" fill="#F2C94C"/><path d="M3 2h1v4H3zM5 2h1v4H5z" fill="#2B2620"/><path d="M8 3h1v2H8z" fill="#2B2620"/><path d="M7 3h1v1H7z" fill="#2B2620"/><path d="M0 3h1v2H0z" fill="#E0B23A"/></svg></span></span></div><div class="critter" aria-hidden="true" style="display: {{ dayShow }}; animation-name: flyA; animation-duration: 17s; animation-delay: -0s"><span><span style="animation: face 34s steps(1) infinite; animation-delay: -0s"><svg class="flap" width="27" height="24" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1H0zM0 1h4v2H0zM1 3h3v1H1zM5 0h3v1H5zM5 1h4v2H5zM5 3h3v1H5z" fill="#F7B2C8"/><path d="M1 4h3v2H1zM5 4h3v2H5z" fill="#FFD3E2"/><path d="M4 1h1v6H4z" fill="#3B3346"/><path d="M3 0h1v1H3zM5 0h1v1H5z" fill="#3B3346"/></svg></span></span></div><div class="critter" aria-hidden="true" style="display: {{ dayShow }}; animation-name: flyB; animation-duration: 21s; animation-delay: -5s"><span><span style="animation: face 42s steps(1) infinite; animation-delay: -5s"><svg class="flap" width="27" height="24" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1H0zM0 1h4v2H0zM1 3h3v1H1zM5 0h3v1H5zM5 1h4v2H5zM5 3h3v1H5z" fill="#B9AEF2"/><path d="M1 4h3v2H1zM5 4h3v2H5z" fill="#DCD3FF"/><path d="M4 1h1v6H4z" fill="#3B3346"/><path d="M3 0h1v1H3zM5 0h1v1H5z" fill="#3B3346"/></svg></span></span></div><div class="critter" aria-hidden="true" style="display: {{ dayShow }}; animation-name: flyC; animation-duration: 15s; animation-delay: -9s"><span><span style="animation: face 30s steps(1) infinite; animation-delay: -9s"><svg class="flap" width="27" height="24" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1H0zM0 1h4v2H0zM1 3h3v1H1zM5 0h3v1H5zM5 1h4v2H5zM5 3h3v1H5z" fill="#9CC7F0"/><path d="M1 4h3v2H1zM5 4h3v2H5z" fill="#CFE6FF"/><path d="M4 1h1v6H4z" fill="#3B3346"/><path d="M3 0h1v1H3zM5 0h1v1H5z" fill="#3B3346"/></svg></span></span></div><div class="critter" aria-hidden="true" style="display: {{ nightShow }}; animation-name: flyB; animation-duration: 23s; animation-delay: -3s"><span><span style="animation: face 46s steps(1) infinite; animation-delay: -3s"><svg class="flap" width="27" height="24" viewBox="0 0 9 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1H0zM0 1h4v2H0zM1 3h3v1H1zM5 0h3v1H5zM5 1h4v2H5zM5 3h3v1H5z" fill="#C9BEF2"/><path d="M1 4h3v2H1zM5 4h3v2H5z" fill="#EDB9CC"/><path d="M4 1h1v6H4z" fill="#3B3346"/><path d="M3 0h1v1H3zM5 0h1v1H5z" fill="#3B3346"/></svg></span></span></div>
+<sc-if value="{{ isNight }}" hint-placeholder-val="{{ true }}"><sc-for list="{{ flies }}" as="g" hint-placeholder-count="12"><span class="fly" style="left: {{ g.x }}%; top: {{ g.y }}%; animation-delay: -{{ g.d }}s, -{{ g.e }}s"></span></sc-for></sc-if>
+</div>
+<div class="sprout" style="position: absolute; left: 50%; bottom: 13%; z-index: 6; transform: translateX(-50%)">
+<span class="tip" aria-hidden="true" style="position: absolute; left: 50%; bottom: 100%; margin-bottom: 8px; padding: 6px 10px; border-radius: 10px; background: {{ t.card }}; border: 1px solid {{ t.line }}; font-family: 'Geist Mono', monospace; font-size: 11px; white-space: nowrap; opacity: {{ tipOp }}; transform: translate(-50%, 4px); transition: opacity .25s, transform .25s">{{ tip }}</span>
+<button onClick="{{ poke }}" aria-label="Say hi to Sprout" class="sproutbtn {{ sproutCls }}" style="display: block; padding: 0; border: 0; background: transparent; cursor: pointer"><svg width="50" height="60" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true"><path d="M1 1h3v1H1zM2 2h3v1H2zM6 0h3v1H6zM5 1h3v1H5z" fill="#7FCB95"/><path d="M1 1h1v1H1zM8 0h1v1H8z" fill="#509F75"/><path d="M4 2h2v3H4z" fill="#509F75"/><path d="M1 5h8v1H1zM2 6h6v5H2z" fill="#FFC7AE"/><path d="M1 5h8v1H1z" fill="#F59A75"/><path d="M3 7h1v1H3zM6 7h1v1H6z" fill="#2B2620"/><path d="M4 9h2v1H4z" fill="#E77FA3"/><path d="M2 8h1v1H2zM7 8h1v1H7z" fill="#F7B2C8"/></svg></button>
+</div>
+</div>
+<div class="fstrip" style="display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; padding: 16px 32px; background: {{ t.strip }}; color: {{ t.stripFg }}; font-family: 'Geist Mono', monospace; font-size: 11.5px; line-height: 1">
+<span class="fl" style="justify-self: start">© 2026 dharm bharodiya</span>
+<nav aria-label="Social links" class="fs" style="display: flex; align-items: center; gap: 6px">
+<a class="soc" href="https://github.com/DharmBharodiya">GitHub</a><span aria-hidden="true" style="opacity: .5">·</span>
+<a class="soc" href="https://www.linkedin.com/in/dharm-bharodiya-8133711b0">LinkedIn</a><span aria-hidden="true" style="opacity: .5">·</span>
+<a class="soc" href="https://instagram.com/456dharm">Instagram</a><span aria-hidden="true" style="opacity: .5">·</span>
+<a class="soc" href="mailto:dharmbharodiya@gmail.com">Email</a>
+</nav>
+<span class="fr" style="justify-self: end">made with code &amp; colors ✿</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":820}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { dark: true, flowers: [], hop: false, said: 0 }; }
+  componentWillUnmount() { clearTimeout(this.h); }
+  grow(x, y, width) {
+    const kinds = [
+      ['M3 0h3v2H3zM0 3h2v3H0zM7 3h2v3H7zM3 7h3v1H3zM1 1h2v2H1zM6 1h2v2H6zM1 6h2v1H1zM6 6h2v1H6z', 'M3 2h3v5H3zM2 3h5v3H2z'],
+      ['M2 2h5v5H2zM2 0h1v2H2zM4 1h1v1H4zM6 0h1v2H6z', 'M3 3h3v3H3z'],
+      ['M3 1h3v1H3zM2 2h5v4H2zM3 6h3v1H3z', 'M4 3h1v2H4z']
+    ];
+    const cols = [['#F7B2C8', '#E77FA3'], ['#B9AEF2', '#8E7FE0'], ['#FFC7AE', '#F59A75'], ['#9CC7F0', '#6FA5DE'], ['#FFF1B8', '#F2C94C']];
+    const wd = width || (typeof window !== 'undefined' ? window.innerWidth : 1440);
+    const base = wd < 600 ? 2 : wd < 900 ? 3 : 3 + Math.floor(Math.random() * 2);
+    const list = this.state.flowers, k = kinds[list.length % 3], c = cols[Math.floor(Math.random() * cols.length)], s = base;
+    this.setState({ flowers: [...list, { x: x.toFixed(2), y: y.toFixed(2), w: 9 * s, h: 16 * s, hw: Math.round(4.5 * s), petal: k[0], core: k[1], c: c[0], c2: c[1] }].slice(-60) });
+  }
+  renderVals() {
+    const t = this.state.dark
+      ? { bg: '#14131A', fg: '#F1EEF6', mute: '#9C98A8', line: '#26242E', card: '#1B1A22', glass: 'rgba(20,19,26,.78)', paper: '#24222D', peach: '#E9C3AE', lilac: '#C9BEF2', mint: '#B7E3C8', pink: '#EDB9CC', butter: '#F2E3A4', label: 'dark', glyph: 'M2 0h3v1H2zM1 1h2v1H1zM0 2h2v3H0zM1 5h2v1H1zM2 6h3v1H2zM5 5h2v1H5z' }
+      : { bg: '#FBF8F3', fg: '#1F1D1A', mute: '#7A756D', line: '#ECE6DC', card: '#FFFFFF', glass: 'rgba(251,248,243,.8)', paper: '#FFFDF8', peach: '#FFD8C2', lilac: '#DCD3FF', mint: '#CDEFD9', pink: '#FFD3E2', butter: '#FFF1B8', label: 'light', glyph: 'M3 0h1v1H3zM3 6h1v1H3zM0 3h1v1H0zM6 3h1v1H6zM2 2h3v3H2zM1 1h1v1H1zM5 1h1v1H5zM1 5h1v1H1zM5 5h1v1H5z' };
+    const toggleTheme = (e) => {
+      const go = () => new Promise((res) => this.setState({ dark: !this.state.dark }, res));
+      const doc = typeof document !== 'undefined' ? document : null;
+      if (!doc || !doc.startViewTransition || !e || !e.currentTarget) { go(); return; }
+      const r = e.currentTarget.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const W = innerWidth, H = innerHeight, band = 150;
+      const end = Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + band;
+      const oldBg = t.bg, newBg = this.state.dark ? '#FBF8F3' : '#14131A';
+      const vt = doc.startViewTransition(go);
+      vt.ready.then(() => {
+        const anim = doc.documentElement.animate({ clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + end + 'px at ' + x + 'px ' + y + 'px)'] }, { duration: 1100, easing: 'cubic-bezier(.7,0,.2,1)', pseudoElement: '::view-transition-new(root)' });
+        const cv = doc.getElementById('dither-cv');
+        if (!cv || !cv.getContext) return;
+        const C = 8, cols = Math.ceil(W / C), rows = Math.ceil(H / C);
+        cv.width = cols; cv.height = rows;
+        const ctx = cv.getContext('2d');
+        const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const acc = ['#DCD3FF', '#FFD3E2', '#CDEFD9', '#FFD8C2', '#CFE6FF', '#FFF1B8'];
+        const frame = () => {
+          const p = anim.effect.getComputedTiming().progress;
+          ctx.clearRect(0, 0, cols, rows);
+          if (p == null || anim.playState === 'finished') return;
+          const R = p * end;
+          for (let j = 0; j < rows; j++) {
+            for (let i = 0; i < cols; i++) {
+              const d = Math.hypot(i * C + C / 2 - x, j * C + C / 2 - y) - R;
+              if (d > band || d < -band) continue;
+              const th = (B[(j & 3) * 4 + (i & 3)] + 0.5) / 16;
+              const k = d >= 0 ? 1 - d / band : 1 + d / band;
+              if (th < k * k * 0.92) {
+                ctx.fillStyle = th < 0.14 * k ? acc[(i * 3 + j * 5) % 6] : (d >= 0 ? newBg : oldBg);
+                ctx.fillRect(i, j, 1, 1);
+              }
+            }
+          }
+          requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+        anim.finished.then(() => ctx.clearRect(0, 0, cols, rows));
+      });
+    };
+    const s = this.state;
+    const rnd = (i, m) => ((Math.sin(i * 12.9898 + m * 78.233) * 43758.5453) % 1 + 1) % 1;
+    const lines = ['hi! I grow when you plant things', 'thank you ✿', 'more flowers, please', 'you found me!'];
+    const n = s.flowers.length;
+    return {
+      t: Object.assign({}, t, s.dark ? { strip: '#172726', stripFg: '#9CB8A9' } : { strip: '#418F69', stripFg: '#E6F6EC' }),
+      toggleTheme, isDay: !s.dark, isNight: s.dark,
+      dayShow: s.dark ? 'none' : 'block', nightShow: s.dark ? 'block' : 'none',
+      label: n === 0 ? 'plant a flower before you go ✿' : n + (n === 1 ? ' flower' : ' flowers') + ' planted. the bees say thanks ✿',
+      plant: (e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        let x = e.clientX ? ((e.clientX - r.left) / r.width) * 100 : 10 + Math.random() * 80;
+        let y = e.clientY ? ((e.clientY - r.top) / r.height) * 100 : 70 + Math.random() * 20;
+        y = Math.max(y, 58);
+        this.grow(x, y, r.width);
+      },
+      flowers: s.flowers,
+      stars: Array.from({ length: 14 }, (_, i) => ({ x: (rnd(i, 1) * 96 + 2).toFixed(1), y: (rnd(i, 2) * 26 + 3).toFixed(1), d: (rnd(i, 3) * 3).toFixed(2) })),
+      flies: Array.from({ length: 12 }, (_, i) => ({ x: (rnd(i, 4) * 90 + 5).toFixed(1), y: (rnd(i, 5) * 35 + 45).toFixed(1), d: (rnd(i, 6) * 6).toFixed(2), e: (rnd(i, 7) * 2.4).toFixed(2) })),
+      sproutCls: s.hop ? 'hop' : 'idle',
+      tip: lines[s.said % lines.length], tipOp: s.hop ? 1 : 0,
+      poke: () => {
+        this.setState({ hop: true, said: s.said + 1 });
+        this.grow(44 + Math.random() * 12, 80 + Math.random() * 8);
+        clearTimeout(this.h); this.h = setTimeout(() => this.setState({ hop: false }), 1400);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

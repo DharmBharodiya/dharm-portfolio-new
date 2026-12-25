@@ -10,7 +10,6 @@ import Notes from "@/components/home/Notes";
 import SelectedWork from "@/components/home/SelectedWork";
 import Toolbox from "@/components/home/Toolbox";
 import PixelGarden from "@/components/PixelGarden";
-import Sprout from "@/components/sprout/Sprout";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -55,7 +54,7 @@ export default function Home() {
         </section>
         <Marquee />
         <section aria-label="Garden">
-          <PixelGarden variant="hero" className={styles.garden} blooms>
+          <PixelGarden className={styles.garden}>
             dithered by hand, in code
           </PixelGarden>
         </section>
@@ -66,7 +65,6 @@ export default function Home() {
         <GalleryTeaser />
         <Notes />
         <Contact />
-        <Sprout />
       </main>
       <div className={styles.curtain}>
         <Curtain label="Home" />

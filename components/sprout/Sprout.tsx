@@ -1,7 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef, useState } from "react";
 import type { Turn } from "@/lib/sprout/gemini";
+import { suggestionsFor } from "@/lib/sprout/pages";
 import SproutIcon from "./SproutIcon";
 import styles from "./Sprout.module.css";
 
@@ -18,18 +20,12 @@ const GREETING: Message = {
   text: "Hi! I'm Sprout. I've read Dharm's projects, gallery, blog and everything on this site. Ask me anything about him.",
 };
 
-const SUGGESTIONS = [
-  "Open to internships?",
-  "Tell me about Nextin",
-  "AI work?",
-  "Does he paint?",
-  "Latest blog post?",
-];
-
 const OFFLINE = "I couldn't reach my roots. Check your connection and try again.";
 const CUT_OFF = "…oh, I lost my train of thought. Ask me again?";
 
+/** In the root layout, so a conversation carries on from page to page. */
 export default function Sprout() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([GREETING]);
   const [question, setQuestion] = useState("");
@@ -82,6 +78,7 @@ export default function Sprout() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          page: pathname,
           turns: [...messages, asked]
             .filter(({ aside }) => !aside)
             .slice(-7)
@@ -119,6 +116,9 @@ export default function Sprout() {
   function onKeyDown(event: KeyboardEvent) {
     if (event.key === "Escape" && open) close();
   }
+
+  // The private writing pages have their Publish button in this corner
+  if (pathname.startsWith("/write")) return null;
 
   return (
     <div className={styles.sprout} onKeyDown={onKeyDown}>
@@ -168,7 +168,7 @@ export default function Sprout() {
           </div>
 
           <div className={styles.suggestions}>
-            {SUGGESTIONS.map((suggestion) => (
+            {suggestionsFor(pathname).map((suggestion) => (
               <button key={suggestion} type="button" onClick={() => ask(suggestion)}>
                 {suggestion}
               </button>

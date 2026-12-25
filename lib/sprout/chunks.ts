@@ -3,7 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { gallery } from "../../content/gallery";
 import { experiments, projects } from "../../content/projects";
-import { education, experience, site, skills, socials } from "../../content/site";
+import { education, experience, focusAreas, site, skills, socials } from "../../content/site";
 import { getPost, getPosts } from "../posts";
 
 /** One piece of knowledge, small enough to be about one thing. */
@@ -47,6 +47,10 @@ function siteChunks(): Chunk[] {
     {
       id: "contact",
       text: `How to contact or follow Dharm: the contact section at the bottom of the Home page has a form and Dharm's email address. ${profiles.map((social) => `${social.name}: ${social.handle} (${social.href})`).join("; ")}.`,
+    },
+    {
+      id: "focus",
+      text: `What Dharm works on and is interested in: ${focusAreas.join(", ")}.`,
     },
     {
       id: "experience",
@@ -98,7 +102,7 @@ function blogChunks(): Chunk[] {
   return [
     {
       id: "blog",
-      text: `Dharm's blog posts, latest first (on the Blog page):\n${posts.map((post) => `- "${post.title}" (${post.date}): ${post.summary}`).join("\n")}`,
+      text: `Dharm's blog posts, latest first (on the Blog page):\n${posts.map((post) => `- "${post.title}" (${post.date}, ${post.minutes} min read${post.tags.map((tag) => `, #${tag}`).join("")}): ${post.summary}`).join("\n")}`,
     },
     ...posts.flatMap((post) =>
       splitMarkdown(

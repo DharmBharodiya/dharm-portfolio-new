@@ -36,34 +36,18 @@ type Flower = {
   color: string;
 };
 
-const LABELS = {
-  hero: (n: number) =>
-    n === 0
-      ? "tap anywhere to grow a pixel flower ✿"
-      : `${n} ${n === 1 ? "flower" : "flowers"} and counting ✿`,
-  footer: (n: number) =>
-    n === 0
-      ? "plant something before you go ✿"
-      : `thanks for planting ${n} ✿`,
-};
+const label = (n: number) =>
+  n === 0
+    ? "tap anywhere to grow a pixel flower ✿"
+    : `${n} ${n === 1 ? "flower" : "flowers"} and counting ✿`;
 
 type Props = {
-  variant: "hero" | "footer";
   className: string;
-  /** False leaves plain art that only flowers for the easter egg */
-  plantable?: boolean;
-  /** Whether the ® easter egg blooms here */
-  blooms?: boolean;
   children?: ReactNode;
 };
 
-export default function PixelGarden({
-  variant,
-  className,
-  plantable = true,
-  blooms = false,
-  children,
-}: Props) {
+/** Home's hero garden. The ® easter egg blooms here too. */
+export default function PixelGarden({ className, children }: Props) {
   const garden = useRef<HTMLDivElement>(null);
   const [{ planted, flowers }, setState] = useState({
     planted: 0,
@@ -98,7 +82,6 @@ export default function PixelGarden({
   }
 
   useEffect(() => {
-    if (!blooms) return;
     const timers = new Set<number>();
     const unlisten = listen("dharm:bloom", () => {
       const calm = prefersReducedMotion();
@@ -117,7 +100,7 @@ export default function PixelGarden({
       unlisten();
       timers.forEach((id) => clearTimeout(id));
     };
-  }, [blooms]);
+  }, []);
 
   return (
     <div ref={garden} className={`art ${styles.garden} ${className}`}>
@@ -151,22 +134,15 @@ export default function PixelGarden({
           </span>
         );
       })}
-      {plantable && (
-        <>
-          <button
-            type="button"
-            className={styles.soil}
-            aria-label="Grow a pixel flower"
-            onClick={plant}
-          />
-          <span
-            className={`${styles.caption} ${styles[variant]}`}
-            aria-live="polite"
-          >
-            {LABELS[variant](planted)}
-          </span>
-        </>
-      )}
+      <button
+        type="button"
+        className={styles.soil}
+        aria-label="Grow a pixel flower"
+        onClick={plant}
+      />
+      <span className={`${styles.caption} ${styles.count}`} aria-live="polite">
+        {label(planted)}
+      </span>
       {children && (
         <span className={`${styles.caption} ${styles.credit}`}>{children}</span>
       )}

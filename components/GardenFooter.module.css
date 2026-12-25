@@ -1,0 +1,356 @@
+/* Pixel garden footer. Theme comes from [data-theme] on <html> (dark is the default). */
+
+.footer {
+  --k: 1; /* creature scale: 1 desktop, .8 tablet, .6 phone */
+  margin-top: 40px;
+}
+
+.garden {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 480 / 190;
+  min-height: 230px;
+  overflow: hidden;
+  /* no painting or animating while it is off screen */
+  content-visibility: auto;
+}
+
+/* ---- day / night switching ---- */
+.dayOnly,
+.dayOnlyImg {
+  display: none;
+}
+:global([data-theme="light"]) .dayOnly,
+:global([data-theme="light"]) .dayOnlyImg {
+  display: block;
+}
+:global([data-theme="light"]) .nightOnly,
+:global([data-theme="light"]) .nightOnlyImg {
+  display: none;
+}
+
+.art {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+.label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 14%;
+  z-index: 2;
+  margin: 0;
+  padding: 0 16px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: calc(13px * var(--k) + 2px);
+  color: var(--mute);
+  pointer-events: none;
+}
+
+.plantArea {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  cursor: crosshair;
+  /* quick taps plant flowers instead of zooming */
+  touch-action: manipulation;
+}
+.plantArea:focus-visible {
+  outline: 2px solid var(--lilac);
+  outline-offset: -4px;
+}
+
+/* ---- sky ---- */
+.cloud {
+  position: absolute;
+  animation: drift linear infinite;
+}
+.cloud svg {
+  scale: var(--k);
+}
+@keyframes drift {
+  from { left: -12%; }
+  to { left: 108%; }
+}
+.moon {
+  position: absolute;
+  right: 12%;
+  top: 6%;
+  scale: var(--k);
+  transform-origin: 100% 0;
+}
+.star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #f1eef6;
+  animation: twinkle 3s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes twinkle {
+  50% { opacity: 0.25; }
+}
+
+/* ---- flowers ---- */
+.flower {
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation: grow 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+.flower svg {
+  transform-origin: 50% 100%;
+  animation: sway 3s 0.7s ease-in-out infinite;
+}
+@keyframes grow {
+  0% { transform: scaleY(0); }
+  70% { transform: scaleY(1.12); }
+  100% { transform: scaleY(1); }
+}
+@keyframes sway {
+  50% { transform: rotate(3deg); }
+}
+
+/* ---- critters ---- */
+.critters {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+.critter {
+  position: absolute;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+.bob {
+  display: block;
+  animation: bob 1.6s ease-in-out infinite;
+}
+.face {
+  display: block;
+  scale: var(--k);
+  animation-name: face;
+  animation-timing-function: steps(1);
+  animation-iteration-count: infinite;
+}
+.wing {
+  animation: buzz 0.12s steps(1) infinite;
+}
+.flap {
+  animation: flap 0.35s steps(2) infinite;
+}
+@keyframes bob { 50% { translate: 0 -6px; } }
+@keyframes face { 0%, 49.9% { transform: scaleX(1); } 50%, 100% { transform: scaleX(-1); } }
+@keyframes buzz { 50% { opacity: 0.35; } }
+@keyframes flap { 50% { transform: scaleX(0.35); } }
+
+@keyframes beeA { 0% { left: 8%; top: 50%; } 25% { left: 28%; top: 38%; } 50% { left: 52%; top: 56%; } 75% { left: 74%; top: 42%; } 100% { left: 90%; top: 54%; } }
+@keyframes beeB { 0% { left: 86%; top: 62%; } 30% { left: 64%; top: 48%; } 60% { left: 40%; top: 66%; } 100% { left: 14%; top: 52%; } }
+@keyframes flyA { 0% { left: 20%; top: 62%; } 20% { left: 30%; top: 44%; } 45% { left: 46%; top: 58%; } 70% { left: 38%; top: 40%; } 100% { left: 60%; top: 52%; } }
+@keyframes flyB { 0% { left: 70%; top: 58%; } 35% { left: 82%; top: 40%; } 65% { left: 62%; top: 46%; } 100% { left: 76%; top: 64%; } }
+@keyframes flyC { 0% { left: 46%; top: 70%; } 40% { left: 58%; top: 60%; } 70% { left: 50%; top: 48%; } 100% { left: 34%; top: 62%; } }
+
+.firefly {
+  position: absolute;
+  width: calc(5px * var(--k));
+  height: calc(5px * var(--k));
+  background: #f2e3a4;
+  box-shadow: 0 0 10px 3px rgba(242, 227, 164, 0.55);
+  animation: wander 6s ease-in-out infinite alternate, glow 2.4s ease-in-out infinite;
+}
+@keyframes wander { 0% { translate: 0 0; } 50% { translate: 12px -14px; } 100% { translate: -8px 6px; } }
+@keyframes glow { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+
+/* ---- Sprout ---- */
+.sprout {
+  position: absolute;
+  left: 50%;
+  bottom: 13%;
+  z-index: 6;
+  transform: translateX(-50%);
+}
+.sproutBtn {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.sproutBtn svg {
+  display: block;
+  width: calc(50px * var(--k));
+  height: calc(60px * var(--k));
+}
+/* touch area of at least 44px at every size */
+.sproutBtn::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.idle { animation: idle 2.2s ease-in-out infinite; }
+.hop { animation: hop 0.5s cubic-bezier(0.3, 1.4, 0.5, 1); }
+@keyframes idle { 50% { transform: translateY(-3px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-22px); } }
+
+.tip {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  margin-bottom: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.25s, transform 0.25s;
+  pointer-events: none;
+}
+.tip[data-show="true"],
+.sprout:hover .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---- bottom strip ---- */
+.strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  padding: 16px var(--page-x, 32px);
+  background: var(--meadow);
+  color: var(--on-meadow);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1;
+}
+.left { justify-self: start; }
+.right {
+  justify-self: end;
+  /* "Ask Sprout" floats over this corner */
+  margin-right: 152px;
+}
+.socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  row-gap: 12px;
+  justify-content: center;
+}
+.socialItem {
+  display: inline-flex;
+  align-items: center;
+}
+.dot {
+  opacity: 0.5;
+  padding: 0 6px;
+}
+.soc {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+/* 44px touch area around the 32px pill */
+.soc::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.soc:hover,
+.soc:focus-visible {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rainbow:hover {
+  background: linear-gradient(90deg, var(--pink), var(--lilac), var(--sky), var(--mint), var(--peach));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---- responsive ---- */
+@media (max-width: 1240px) {
+  /* no room beside "Ask Sprout": the text ends above it */
+  .strip { padding-bottom: 88px; }
+  .right { margin-right: 0; }
+}
+@media (max-width: 900px) {
+  .footer { --k: 0.8; }
+}
+@media (max-width: 960px) {
+  .strip {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 18px 18px 88px;
+  }
+  .left,
+  .right { justify-self: center; }
+  .socials { order: -1; }
+}
+@media (max-width: 600px) {
+  .footer { --k: 0.6; }
+  /* show the middle of the meadow at a comfortable height */
+  .art {
+    width: 170%;
+    left: -35%;
+  }
+}
+
+/* five links need a second line here: it starts without a dot */
+@media (max-width: 480px) {
+  .socialItem:last-child .dot { display: none; }
+}
+@media (max-width: 360px) {
+  .dot { padding: 0 2px; }
+}
+
+/* ---- reduced motion: keep it still, keep planting ---- */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .critter,
+  .bob,
+  .face,
+  .wing,
+  .flap,
+  .firefly,
+  .star,
+  .idle,
+  .flower,
+  .flower svg {
+    animation: none !important;
+  }
+  .cloud:nth-child(1) { left: 12%; }
+  .cloud:nth-child(2) { left: 66%; }
+  .critter:nth-child(1) { left: 22%; top: 46%; }
+  .critter:nth-child(2) { left: 70%; top: 52%; }
+  .critter:nth-child(3) { left: 36%; top: 56%; }
+  .critter:nth-child(4) { left: 80%; top: 44%; }
+  .critter:nth-child(5) { left: 54%; top: 60%; }
+  .critter:nth-child(6) { left: 64%; top: 50%; }
+}

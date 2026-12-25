@@ -63,14 +63,9 @@
   pointer-events: none;
 }
 
-.hero {
+.count {
   left: 16px;
   bottom: 14px;
-}
-
-.footer {
-  left: var(--page-x);
-  top: 20px;
 }
 
 .credit {

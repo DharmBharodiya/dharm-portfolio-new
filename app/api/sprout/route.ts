@@ -8,8 +8,9 @@ import {
   streamAnswer,
   type Turn,
 } from "@/lib/sprout/gemini";
+import { pageAt } from "@/lib/sprout/pages";
 import { buildInstructions, NO_ANSWER } from "@/lib/sprout/prompt";
-import { type SproutIndex, topChunks } from "@/lib/sprout/search";
+import { pageChunks, type SproutIndex, topChunks } from "@/lib/sprout/search";
 
 const index = savedIndex as SproutIndex;
 const checkLimits = createLimit({ name: "sprout", perHourEach: 20, perDayTotal: 400 });
@@ -24,6 +25,13 @@ const RESTING = "Sprout is resting right now. The contact section reaches Dharm 
 
 function refuse(status: number, error: string, headers?: HeadersInit) {
   return Response.json({ error }, { status, headers });
+}
+
+/** The page the visitor is on, if Sprout has notes about it. */
+function readPage(body: unknown) {
+  const sent = (body as { page?: unknown } | null)?.page;
+  const page = typeof sent === "string" ? pageAt(sent) : null;
+  return page && index.chunks.some(({ id }) => page.shows(id)) ? page : null;
 }
 
 /** The last few turns, starting and ending with the visitor, or null if malformed. */
@@ -46,8 +54,13 @@ function readTurns(body: unknown): Turn[] | null {
 export async function POST(request: NextRequest) {
   const raw = await request.text();
   let turns: Turn[] | null = null;
+  let page: ReturnType<typeof readPage> = null;
   try {
-    if (raw.length <= MAX_BODY) turns = readTurns(JSON.parse(raw));
+    if (raw.length <= MAX_BODY) {
+      const body: unknown = JSON.parse(raw);
+      turns = readTurns(body);
+      page = readPage(body);
+    }
   } catch {
     // Not JSON: handled below
   }
@@ -89,7 +102,16 @@ export async function POST(request: NextRequest) {
       "QUESTION_ANSWERING",
       signal,
     );
-    const instructions = buildInstructions(topChunks(vector, index.chunks, TOP_K));
+    // The guide to the site, all of the visitor's page, then the closest of the rest
+    const always = pageChunks(
+      index.chunks,
+      (id) => id.startsWith("note-pages-") || !!page?.shows(id),
+    );
+    const others = index.chunks.filter((chunk) => !always.includes(chunk));
+    const instructions = buildInstructions(
+      [...always, ...topChunks(vector, others, TOP_K)],
+      page?.name,
+    );
 
     // Wait for the first words, so a failure can still be a proper error
     const pieces = streamAnswer(instructions, turns, signal);

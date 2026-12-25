@@ -1,12 +1,9 @@
-/* Last thing in <main>: follows the screen's corner and stays above the footer.
-   The negative margin means it takes up no room of its own. */
+/* Same corner of the screen on every page. The footer leaves room for it. */
 .sprout {
-  position: sticky;
-  bottom: 22px;
+  position: fixed;
+  right: 24px;
+  bottom: calc(22px + env(safe-area-inset-bottom));
   z-index: 60;
-  width: max-content;
-  height: 50px;
-  margin: 22px 24px -72px auto;
 }
 
 .toggle {
@@ -238,7 +235,7 @@
 
 @media (max-width: 600px) {
   .sprout {
-    margin-right: 18px;
+    right: 18px;
   }
 
   /* iOS zooms the page when a focused field is smaller than 16px */

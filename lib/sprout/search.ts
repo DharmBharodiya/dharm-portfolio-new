@@ -29,6 +29,16 @@ export function cosineSimilarity(a: number[], b: number[]) {
   return dot / (Math.sqrt(lengthA) * Math.sqrt(lengthB) || 1);
 }
 
+const MAX_PAGE_TEXT = 12_000;
+
+/** Everything on the visitor's page, in order, up to a length that keeps answers quick. */
+export function pageChunks(chunks: IndexedChunk[], shows: (id: string) => boolean) {
+  let length = 0;
+  return chunks.filter(
+    ({ id, text }) => shows(id) && (length += text.length) <= MAX_PAGE_TEXT,
+  );
+}
+
 /** The k chunks closest to the question, best first. */
 export function topChunks(question: number[], chunks: IndexedChunk[], k: number) {
   return chunks

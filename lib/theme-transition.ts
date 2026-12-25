@@ -42,10 +42,23 @@ export function toggleThemeFrom(button: HTMLElement) {
   canvas.setAttribute("aria-hidden", "true");
 
   const oldBg = token("--bg");
+  let switched = false;
   const transition = document.startViewTransition(() => {
+    if (switched) return;
+    switched = true;
     toggleTheme();
     document.body.append(canvas);
   });
+
+  // The animation is a bonus: if the browser is too busy to start or finish it,
+  // the theme still switches and the page never stays covered.
+  const lateStart = window.setTimeout(() => {
+    if (switched) return;
+    switched = true;
+    toggleTheme();
+    transition.skipTransition();
+  }, 600);
+  const lateEnd = window.setTimeout(() => transition.skipTransition(), DURATION + 1500);
 
   transition.ready
     .then(() => {
@@ -66,7 +79,12 @@ export function toggleThemeFrom(button: HTMLElement) {
     })
     // Skipped, for example in a background tab: the theme still switched
     .catch(() => {});
-  transition.finished.finally(() => canvas.remove());
+  const cleanUp = () => {
+    clearTimeout(lateStart);
+    clearTimeout(lateEnd);
+    canvas.remove();
+  };
+  transition.finished.then(cleanUp, cleanUp);
 }
 
 function drawEdge(

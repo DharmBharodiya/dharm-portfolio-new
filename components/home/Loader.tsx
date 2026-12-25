@@ -1,7 +1,6 @@
 "use client";
 
 import { useLayoutEffect, useState } from "react";
-import { listen } from "@/lib/events";
 import type { IntroStage } from "@/lib/intro";
 import styles from "./Loader.module.css";
 
@@ -51,15 +50,9 @@ export default function Loader() {
     }
 
     if (root.dataset.intro === "wait") play();
-    const unlisten = listen("dharm:replay-intro", () => {
-      window.scrollTo(0, 0);
-      setState(START);
-      play();
-    });
 
     return () => {
       stop();
-      unlisten();
       // Interrupted: start over next time Home shows. (Strict Mode does this too.)
       if (root.dataset.intro === "play") setStage("wait");
       else if (root.dataset.intro !== "wait") delete root.dataset.intro;

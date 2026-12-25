@@ -1,9 +1,7 @@
 /** Messages between the header/footer (in the layout) and the page. */
 type SiteEvent =
   /** ® clicked five times */
-  | "dharm:bloom"
-  /** "replay intro" clicked */
-  | "dharm:replay-intro";
+  "dharm:bloom";
 
 export function emit(event: SiteEvent) {
   window.dispatchEvent(new Event(event));
