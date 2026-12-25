@@ -23,10 +23,11 @@ export default function FilterTabs<Key extends string>({
 }: Props<Key>) {
   return (
     <div role="group" aria-label={label} className={styles.tabs}>
-      {options.map((option) => (
+      {options.map((option, i) => (
         <button
           key={option.key}
           type="button"
+          data-snow={i % 2 === 0 || undefined}
           className={styles.tab}
           aria-pressed={option.key === value}
           onClick={() => onChange(option.key)}

@@ -4,6 +4,7 @@ import { Geist_Mono, Instrument_Serif, Inter_Tight } from "next/font/google";
 import EasterEggs from "@/components/EasterEggs";
 import GardenFooter from "@/components/GardenFooter";
 import Header from "@/components/Header";
+import Snow from "@/components/Snow";
 import Sprout from "@/components/sprout/Sprout";
 import { socials } from "@/content/site";
 import { introScript } from "@/lib/intro";
@@ -68,6 +69,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Header />
         {children}
         <GardenFooter socials={socialLinks} year={year} />
+        <Snow />
         <Sprout />
         <EasterEggs />
       </body>

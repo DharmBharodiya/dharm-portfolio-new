@@ -34,7 +34,7 @@ export default function GalleryGrid() {
 
   return (
     <div>
-      <div className={styles.bar}>
+      <div className={styles.bar} data-snow-cover>
         <FilterTabs
           label="Filter gallery"
           options={FILTERS}
@@ -45,7 +45,11 @@ export default function GalleryGrid() {
       </div>
       <section aria-label="Gallery" className={styles.columns}>
         {pieces.map((art, i) => (
-          <figure key={art.id} className={styles.tile}>
+          <figure
+            key={art.id}
+            className={styles.tile}
+            data-snow={i % 2 === 0 || undefined}
+          >
             <button
               type="button"
               className={styles.open}

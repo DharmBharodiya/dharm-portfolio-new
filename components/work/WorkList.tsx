@@ -62,7 +62,7 @@ export default function WorkList() {
             const isOpen = open === i;
             const notesId = `notes-${i}`;
             return (
-              <article key={project.name} className={styles.project}>
+              <article key={project.name} data-snow className={styles.project}>
                 <h2 className={styles.heading}>
                   <button
                     type="button"

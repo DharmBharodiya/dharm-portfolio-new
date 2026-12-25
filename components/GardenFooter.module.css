@@ -243,6 +243,8 @@
   line-height: 1;
 }
 .left { justify-self: start; }
+/* in snow season its button floats over this corner */
+:global(body:has(#snow-toggle)) .left { margin-left: 52px; }
 .right {
   justify-self: end;
   /* "Ask Sprout" floats over this corner */
@@ -297,6 +299,7 @@
   /* no room beside "Ask Sprout": the text ends above it */
   .strip { padding-bottom: 88px; }
   .right { margin-right: 0; }
+  :global(body:has(#snow-toggle)) .left { margin-left: 0; }
 }
 @media (max-width: 900px) {
   .footer { --k: 0.8; }

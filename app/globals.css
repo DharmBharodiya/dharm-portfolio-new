@@ -150,8 +150,8 @@ a:hover > .u {
 .later {
   content-visibility: auto;
   contain-intrinsic-size: auto 800px;
-  /* room for shadows and cards that hop past the edge */
-  overflow-clip-margin: 40px;
+  /* room for shadows, cards that hop past the edge and the tilted gallery photos */
+  overflow-clip-margin: 130px;
 }
 
 /* Theme switch: the new page opens as a circle (lib/theme-transition.ts) */

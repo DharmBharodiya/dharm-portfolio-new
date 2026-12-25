@@ -18,6 +18,7 @@ export default function PostCard({ post, color, compact = false }: Props) {
 
   return (
     <article
+      data-snow
       className={`${styles.card} ${compact ? `chip ${styles.compact}` : styles.hop}`}
       style={{ background: pastel(color) }}
     >

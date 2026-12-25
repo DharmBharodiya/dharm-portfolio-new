@@ -33,7 +33,7 @@ export default function Header() {
   }
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-snow="bottom">
       <div className={styles.inner}>
         <span className={styles.logo}>
           <Link href="/" className={styles.name}>

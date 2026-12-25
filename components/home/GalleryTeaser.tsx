@@ -21,7 +21,7 @@ export default function GalleryTeaser() {
           “{site.motto}”. Paintings, sketches, street photography and design, all
           in one gallery.
         </p>
-        <Link href="/gallery" className={styles.button}>
+        <Link href="/gallery" className={styles.button} data-snow>
           Open the gallery →
         </Link>
       </div>
@@ -30,9 +30,11 @@ export default function GalleryTeaser() {
         aria-label="Open the gallery"
         className={styles.pile}
       >
-        {pieces.map((art) => (
+        {pieces.map((art, i) => (
           <Image
             key={art.id}
+            // the first one lies under the others
+            data-snow={i > 0 || undefined}
             src={art.src}
             alt={art.alt}
             width={art.width}

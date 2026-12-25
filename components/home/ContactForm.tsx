@@ -111,12 +111,18 @@ export default function ContactForm() {
       <div className={styles.actions}>
         <button
           type="submit"
+          data-snow
           className={styles.send}
           aria-disabled={state.step === "sending"}
         >
           {state.step === "sending" ? "Sending…" : "Send message"}
         </button>
-        <button type="button" className={styles.copy} onClick={copyEmail}>
+        <button
+          type="button"
+          data-snow
+          className={styles.copy}
+          onClick={copyEmail}
+        >
           <span aria-live="polite">{copied ? "Copied ✓" : "Copy email"}</span>
         </button>
       </div>

@@ -14,7 +14,7 @@ const leadAndArt = () => (tree: Root) => {
   tree.children.splice(hasLead ? first + 1 : 0, 0, {
     type: "element",
     tagName: "div",
-    properties: { className: ["art", styles.art], ariaHidden: "true" },
+    properties: { className: ["art", styles.art], ariaHidden: "true", dataSnow: "" },
     children: [],
   });
 };
@@ -31,7 +31,7 @@ const components: Components = {
   // The post title is the page's only h1
   h1: ({ children }) => <h2>{children}</h2>,
   // Focusable, so long lines can be scrolled with the keyboard
-  pre: ({ children }) => <pre tabIndex={0}>{children}</pre>,
+  pre: ({ children }) => <pre tabIndex={0} data-snow>{children}</pre>,
   table: ({ children }) => (
     <div className={styles.table} tabIndex={0}>
       <table>{children}</table>

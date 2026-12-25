@@ -1,7 +1,8 @@
 .toast {
   position: fixed;
   left: 24px;
-  bottom: 24px;
+  /* above the snow button and "Ask Sprout" */
+  bottom: calc(84px + env(safe-area-inset-bottom));
   z-index: 70;
   max-width: calc(100vw - 48px);
   margin: 0;

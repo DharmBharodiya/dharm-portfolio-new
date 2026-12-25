@@ -198,6 +198,7 @@ export default function Sprout() {
       <button
         ref={toggle}
         type="button"
+        data-snow
         className={styles.toggle}
         aria-expanded={open}
         aria-controls={open ? "sprout" : undefined}

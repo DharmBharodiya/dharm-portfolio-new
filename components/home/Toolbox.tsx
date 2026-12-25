@@ -21,7 +21,7 @@ export default function Toolbox() {
       <SectionHead title="Toolbox">
         <span className="label">[04] what I reach for</span>
       </SectionHead>
-      {skills.map((group) => (
+      {skills.map((group, row) => (
         <div key={group.name} className={styles.group}>
           <h3 className={styles.name}>
             <span
@@ -41,8 +41,13 @@ export default function Toolbox() {
             {group.name}
           </h3>
           <ul className={styles.items}>
-            {group.items.map((item) => (
-              <li key={item} className="chip">
+            {group.items.map((item, i) => (
+              // every third one collects snow, a different one in each row
+              <li
+                key={item}
+                className="chip"
+                data-snow={(i + row) % 3 === 0 || undefined}
+              >
                 <span
                   className={styles.dot}
                   style={{ background: pastel(group.color) }}

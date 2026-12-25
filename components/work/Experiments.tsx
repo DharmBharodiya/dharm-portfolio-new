@@ -15,6 +15,7 @@ export default function Experiments() {
         {experiments.map((toy) => (
           <article
             key={toy.name}
+            data-snow
             className={styles.toy}
             style={{ background: pastel(toy.color) }}
           >

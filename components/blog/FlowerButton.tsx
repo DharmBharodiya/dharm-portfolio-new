@@ -12,6 +12,7 @@ export default function FlowerButton() {
   return (
     <button
       type="button"
+      data-snow
       className={`chip ${styles.flower}`}
       onClick={() => setCount((n) => Math.min(n + 1, MAX))}
     >

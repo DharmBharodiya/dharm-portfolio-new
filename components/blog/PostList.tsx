@@ -42,6 +42,7 @@ export default function PostList({ posts }: { posts: Post[] }) {
             <input
               id="blog-search"
               type="search"
+              data-snow
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="markdown, systems, art…"
